@@ -131,7 +131,7 @@ export default function Header() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 inline-flex items-center gap-2 rounded-full bg-cafe px-5 py-2.5 text-sm font-medium tracking-wide text-offwhite transition-transform hover:scale-105"
+            className="btn-glass ml-2 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide"
           >
             <WhatsAppIcon className="h-4 w-4" />
             Agendar
@@ -167,7 +167,7 @@ export default function Header() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-cafe px-5 py-3.5 text-sm font-medium tracking-wide text-offwhite"
+              className="btn-glass mt-3 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-medium tracking-wide"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Agendar pelo WhatsApp

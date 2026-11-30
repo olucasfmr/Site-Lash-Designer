@@ -34,14 +34,14 @@ export default function Hero() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-sheen inline-flex items-center gap-2.5 rounded-full bg-cafe px-8 py-4 text-sm font-medium tracking-wide text-offwhite shadow-lg shadow-cafe/20 transition-transform hover:scale-105 active:scale-95"
+              className="btn-glass inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-medium tracking-wide"
             >
               <WhatsAppIcon className="h-5 w-5" />
               {hero.cta}
             </a>
             <a
               href={hero.secondaryCta.href}
-              className="inline-flex items-center rounded-full border border-cafe/30 px-8 py-4 text-sm font-medium tracking-wide text-cafe transition-all hover:border-cafe hover:bg-cafe/5 active:scale-95"
+              className="btn-glass-clear inline-flex items-center rounded-full px-8 py-4 text-sm font-medium tracking-wide"
             >
               {hero.secondaryCta.label}
             </a>

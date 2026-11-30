@@ -27,7 +27,7 @@ export default function Contact() {
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-2 rounded-full bg-cafe px-5 py-3.5 text-xs font-medium tracking-wide text-offwhite transition-transform hover:scale-105"
+          className="btn-glass mt-4 inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-xs font-medium tracking-wide"
         >
           <WhatsAppIcon className="h-3.5 w-3.5" />
           {contact.phone}
@@ -126,7 +126,7 @@ export default function Contact() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-offwhite px-8 py-4 text-sm font-semibold tracking-wide text-cafe transition-transform hover:scale-105 active:scale-95"
+                className="btn-glass-light mt-8 inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-semibold tracking-wide"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 {cta.button}

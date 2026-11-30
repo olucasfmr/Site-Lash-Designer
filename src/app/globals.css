@@ -83,39 +83,97 @@ body {
   animation: floatPulse 2.8s ease-out 1.5s 3 both;
 }
 
-@keyframes sheenMove {
-  from {
-    transform: translateX(-160%) skewX(-18deg);
-  }
-  to {
-    transform: translateX(320%) skewX(-18deg);
-  }
+/* Botões principais com borda de vidro, no mesmo espírito do painel do rodapé:
+   borda clara fina + brilho na parte de cima. Sobem 2 px no hover e afundam no clique.
+   .btn-glass       café sólido (ação principal sobre fundo claro)
+   .btn-glass-clear vidro transparente (ação secundária sobre fundo claro)
+   .btn-glass-light creme (ação principal sobre fundo café) */
+.btn-glass,
+.btn-glass-clear,
+.btn-glass-light {
+  border: 1px solid transparent;
+  transition:
+    translate 250ms cubic-bezier(0.1, 0.4, 0.2, 1),
+    scale 250ms cubic-bezier(0.1, 0.4, 0.2, 1),
+    box-shadow 250ms cubic-bezier(0.1, 0.4, 0.2, 1),
+    filter 250ms cubic-bezier(0.1, 0.4, 0.2, 1);
 }
 
-.btn-sheen {
-  position: relative;
-  overflow: hidden;
+.btn-glass:hover,
+.btn-glass-clear:hover,
+.btn-glass-light:hover {
+  translate: 0 -2px;
+  filter: brightness(1.06);
 }
 
-.btn-sheen::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(240, 227, 212, 0.28),
-    transparent
-  );
-  transform: translateX(-160%) skewX(-18deg);
-  pointer-events: none;
+.btn-glass:active,
+.btn-glass-clear:active,
+.btn-glass-light:active {
+  translate: 0 1px;
+  scale: 0.98;
+  filter: brightness(0.96);
 }
 
-.btn-sheen:hover::after {
-  animation: sheenMove 0.9s ease;
+.btn-glass {
+  color: var(--off-white);
+  background:
+    linear-gradient(180deg, rgba(240, 227, 212, 0.16), rgba(240, 227, 212, 0) 55%),
+    var(--cafe);
+  border-color: rgba(240, 227, 212, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 227, 212, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 6px 16px -8px rgba(71, 52, 44, 0.55);
+}
+
+.btn-glass:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(240, 227, 212, 0.34),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 10px 22px -10px rgba(71, 52, 44, 0.6);
+}
+
+.btn-glass-clear {
+  color: var(--cafe);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.14));
+  border-color: rgba(71, 52, 44, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 2px rgba(71, 52, 44, 0.08),
+    0 4px 12px -8px rgba(71, 52, 44, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.btn-glass-light {
+  color: var(--cafe);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%),
+    var(--off-white);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(71, 52, 44, 0.12),
+    0 8px 20px -10px rgba(0, 0, 0, 0.5);
+}
+
+.btn-glass:active,
+.btn-glass-clear:active,
+.btn-glass-light:active {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.18),
+    0 2px 4px -2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-glass:focus-visible,
+.btn-glass-clear:focus-visible {
+  outline: 2px solid var(--cafe);
+  outline-offset: 3px;
+}
+
+.btn-glass-light:focus-visible {
+  outline: 2px solid var(--off-white);
+  outline-offset: 3px;
 }
 
 @keyframes headerIn {

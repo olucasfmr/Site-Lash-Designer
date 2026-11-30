@@ -44,7 +44,7 @@ export default function Packages() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-cafe px-5 py-3 text-sm font-medium tracking-wide text-offwhite transition-transform hover:scale-105 active:scale-95"
+                className="btn-glass mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium tracking-wide"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 {packages.cta}

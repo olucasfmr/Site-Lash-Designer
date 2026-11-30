@@ -102,7 +102,7 @@ export function useLocationsModal() {
                 href={place.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-cafe px-4 py-2 text-sm font-medium tracking-wide text-offwhite transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cafe/60 focus-visible:outline-offset-2"
+                className="btn-glass mt-3 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium tracking-wide"
               >
                 Ver no mapa
               </a>
