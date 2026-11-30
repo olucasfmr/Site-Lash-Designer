@@ -31,7 +31,7 @@ export default function Testimonials() {
               </blockquote>
               <figcaption className="mt-6 border-t border-greige/60 pt-4">
                 <p className="text-sm font-medium">{item.name}</p>
-                <p className="mt-0.5 text-xs text-cafe/50">{item.detail}</p>
+                <p className="mt-0.5 text-xs text-cafe/65">{item.detail}</p>
               </figcaption>
             </figure>
           </Reveal>

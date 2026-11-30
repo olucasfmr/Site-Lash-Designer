@@ -64,6 +64,7 @@ export const about = {
   photos: [
     "/fotos/izabel/1.jpg",
     "/fotos/izabel/2.jpg",
+    "/fotos/izabel/3.jpeg",
   ],
   alt: "Izabel Karine, lash designer",
   lead: "Beleza também é uma forma de cuidado: cada atendimento deve ser um momento de pausa, atenção e valorização pessoal.",
@@ -140,9 +141,13 @@ export const gallery = {
       ],
     },
     {
-      id: "mega-fox-eyes",
-      name: "Mega Fox Eyes",
-      photos: ["/fotos/trabalhos/mega-fox-eyes/1.jpeg"],
+      id: "mega-volume",
+      name: "Mega Volume",
+      photos: [
+        "/fotos/trabalhos/mega-volume/1.jpeg",
+        "/fotos/trabalhos/mega-volume/2.jpeg",
+        "/fotos/trabalhos/mega-volume/3.jpeg",
+      ],
     },
     {
       id: "micropigmentacao",
@@ -155,9 +160,12 @@ export const gallery = {
       ],
     },
     {
-      id: "efeito-sirena",
-      name: "Efeito Sirena",
-      photos: ["/fotos/trabalhos/efeito-sirena/1.jpeg"],
+      id: "micropigmentacao-fios",
+      name: "Micropigmentação Fios",
+      photos: [
+        "/fotos/trabalhos/micropigmentacao-fios/1.jpeg",
+        "/fotos/trabalhos/micropigmentacao-fios/2.jpeg",
+      ],
     },
     {
       id: "brow-lamination",
@@ -178,18 +186,10 @@ export const packages = {
   cta: "Agendar",
   items: [
     {
-      name: "Efeito Sirena",
-      description:
-        "Focado em criar um olhar alongado, sensual e sofisticado, imitando o efeito de um delineado gatinho.",
-      price: "R$ 100,00",
-      maintenance: null,
-      featured: false,
-    },
-    {
       name: "Fox Eyes",
       description:
         "É uma técnica que alonga e levanta o olhar, com foco no canto externo. Manutenção entre 20 dias.",
-      price: "R$ 160,00",
+      price: "R$ 175,00",
       maintenance: "R$ 130,00",
       featured: false,
     },
@@ -197,7 +197,7 @@ export const packages = {
       name: "Volume Americano 5D",
       description:
         "É uma técnica de extensão de cílios que utiliza feixes pré-montados com 5 fios ultrafinos entrelaçados em uma mesma base em formato de W.",
-      price: "R$ 150,00",
+      price: "R$ 165,00",
       maintenance: "R$ 120,00",
       featured: false,
     },
@@ -205,7 +205,7 @@ export const packages = {
       name: "Volume Brasileiro",
       description:
         "É uma técnica de extensão de cílios que utiliza fios sintéticos em formato de \"Y\". Manutenção entre 20 dias.",
-      price: "R$ 140,00",
+      price: "R$ 155,00",
       maintenance: "R$ 110,00",
       featured: true,
     },
@@ -213,15 +213,15 @@ export const packages = {
       name: "Volume Brasileiro Marrom",
       description:
         "É uma técnica de extensão de cílios que utiliza fios sintéticos em formato de \"Y\" Marrom. Manutenção entre 20 dias.",
-      price: "R$ 145,00",
+      price: "R$ 150,00",
       maintenance: "R$ 115,00",
       featured: false,
     },
     {
-      name: "Mega Fox Eyes",
+      name: "Mega Volume",
       description:
-        "São uma tendência de extensão de cílios que une o efeito foxy (olhar de raposa, alongado e sensual) com a densidade marcante do Mega Volume. Dura em média 35 a 40 dias e não tem manutenção.",
-      price: "R$ 210,00",
+        "É uma técnica de extensão de cílios focada em máxima densidade, preenchimento e acabamento escuro sem sobrecarregar os fios naturais.",
+      price: "R$ 200,00",
       maintenance: null,
       featured: false,
     },
@@ -229,6 +229,16 @@ export const packages = {
       name: "Micropigmentação Shadow",
       description:
         "É uma técnica de preenchimento de sobrancelhas que utiliza micropixels para criar um efeito esfumado e degradê, simulando o visual de uma sobrancelha levemente maquiada.",
+      pricePrefix: "A partir de:",
+      price: "R$ 400,00",
+      maintenance: null,
+      featured: false,
+    },
+    {
+      name: "Micropigmentação Fios",
+      description:
+        "É uma técnica de preenchimento de sobrancelhas que desenha traços finos e direcionados para imitar pelos naturais.",
+      pricePrefix: "A partir de:",
       price: "R$ 400,00",
       maintenance: null,
       featured: false,
@@ -332,7 +342,7 @@ export const contact = {
   // Link do perfil no TikTok (ícone no rodapé)
   tiktokUrl: "https://www.tiktok.com/@izabelkarine1?_r=1&_t=ZS-9AbpPhryZqX",
   // Telefone exibido no card de WhatsApp da seção Contato
-  phone: "(+55)7188403481",
+  phone: "(71) 8840-3481",
   hours: [
     "Terça a Sábado · 9h às 18h",
     "Somente com hora marcada",
@@ -345,8 +355,8 @@ export const locations = {
   places: [
     {
       name: "Studio Lauro de Freitas",
-      address: "LFTV",
-      mapsUrl: "https://maps.app.goo.gl/P8QEiHxBfmSMZRUd9",
+      address: "MAG Empresarial sala 201 A",
+      mapsUrl: "https://maps.app.goo.gl/U4y36BCEirJfxuz46",
     },
     {
       name: "Studio Salvador",
@@ -367,5 +377,15 @@ export const cta = {
 export const footer = {
   logo: "logos/logo-claro-variacao-transparente.png",
   tagline: "Cuidado que realça o que há de mais bonito em você.",
+  note: "Atendimento com hora marcada em Salvador e Lauro de Freitas.",
   credit: "Feito com cuidado.",
+  // Nome escrito bem grande no fim do rodapé
+  wordmark: "Izabel Karine",
+  // Coluna "Serviços" do rodapé
+  services: [
+    { label: "Extensão de cílios", href: "#pacotes" },
+    { label: "Micropigmentação", href: "#pacotes" },
+    { label: "Brow Lamination", href: "#pacotes" },
+    { label: "Cursos e mentoria", href: "#cursos" },
+  ],
 };

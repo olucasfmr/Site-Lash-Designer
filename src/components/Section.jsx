@@ -1,5 +1,4 @@
 import Reveal from "./Reveal";
-import { SparkleIcon } from "./Icons";
 
 export default function Section({ id, className = "", children }) {
   return (
@@ -28,14 +27,10 @@ export function SectionHeading({ overline, title, subtitle, center = true }) {
         </h2>
       </Reveal>
       <Reveal delay={140}>
-        <div
-          className={`mt-6 flex items-center gap-3 ${center ? "justify-center" : ""}`}
+        <span
+          className={`mt-6 block h-px w-16 bg-taupe ${center ? "mx-auto" : ""}`}
           aria-hidden="true"
-        >
-          <span className="h-px w-10 bg-taupe" />
-          <SparkleIcon className="icon-float h-3.5 w-3.5 text-taupe" />
-          <span className="h-px w-10 bg-taupe" />
-        </div>
+        />
       </Reveal>
       {subtitle && (
         <Reveal delay={220}>

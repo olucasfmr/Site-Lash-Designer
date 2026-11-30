@@ -5,20 +5,21 @@ import { courses, whatsappLink } from "@/config";
 import Reveal from "./Reveal";
 import Section, { SectionHeading } from "./Section";
 import Lightbox from "./Lightbox";
-import { CheckIcon, SparkleIcon, WhatsAppIcon } from "./Icons";
+import { fotoLeve, usarOriginalSeFalhar } from "@/lib/foto";
+import { CheckIcon, WhatsAppIcon } from "./Icons";
 
 function CourseCard({ card, delay }) {
   return (
     <Reveal delay={delay} className="h-full">
       <div className="flex h-full flex-col rounded-3xl border border-greige/60 bg-offwhite p-7 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-cafe/10 md:p-8">
-        <span className="inline-flex w-fit rounded-full bg-greige/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cafe">
+        <span className="inline-flex w-fit rounded-full bg-greige/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-cafe">
           {card.tag}
         </span>
         <h3 className="mt-4 font-display text-3xl font-medium">{card.name}</h3>
-        <p className="mt-1 font-display text-lg italic text-taupe">
+        <p className="mt-1 font-display text-lg italic text-cafe/75">
           {card.subtitle}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-cafe/70">
+        <p className="mt-3 text-base leading-relaxed text-cafe/80 md:text-sm">
           {card.description}
         </p>
 
@@ -35,7 +36,7 @@ function CourseCard({ card, delay }) {
         </ul>
 
         <div className="mt-5 rounded-2xl border border-greige/50 bg-cream p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-cafe/60">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cafe/70">
             Bônus
           </p>
           <ul className="mt-2 flex flex-col gap-1.5">
@@ -44,7 +45,7 @@ function CourseCard({ card, delay }) {
                 key={bonus}
                 className="flex items-start gap-2 text-sm text-cafe/80"
               >
-                <SparkleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-taupe" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-taupe" aria-hidden="true" />
                 {bonus}
               </li>
             ))}
@@ -101,9 +102,11 @@ export default function Courses() {
             >
               <span className="block aspect-[4/5] overflow-hidden">
                 <img
-                  src={photo}
+                  src={fotoLeve(photo)}
+                  onError={usarOriginalSeFalhar(photo)}
                   alt={`Alunas em ação — foto ${index + 1}`}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </span>

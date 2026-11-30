@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Estados escondidos das animações de entrada só valem quando o JS está ativo
+   (classe "js" posta no <html> por um script inline no layout). */
+@custom-variant js (&:where(.js *));
+
 :root {
   --off-white: #F0E3D4;
   --greige: #D5C7BA;
@@ -74,59 +78,9 @@ body {
   animation: zoomIn 0.3s ease-out both;
 }
 
+/* Pulsa 3 vezes e para, para não chamar atenção o tempo todo. */
 .float-pulse {
-  animation: floatPulse 2.8s ease-out infinite;
-}
-
-@keyframes blobDrift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(2.5rem, 1.75rem) scale(1.08);
-  }
-  66% {
-    transform: translate(-1.75rem, 2.5rem) scale(0.94);
-  }
-}
-
-.blob-a {
-  animation: blobDrift 18s ease-in-out infinite;
-}
-
-.blob-b {
-  animation: blobDrift 26s ease-in-out infinite reverse;
-}
-
-@keyframes sparkleDrift {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0.45;
-  }
-  50% {
-    transform: translateY(-18px) rotate(18deg);
-    opacity: 0.9;
-  }
-}
-
-.sparkle-drift {
-  animation: sparkleDrift 7s ease-in-out infinite;
-}
-
-@keyframes floatY {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-.icon-float {
-  animation: floatY 3.5s ease-in-out infinite;
+  animation: floatPulse 2.8s ease-out 1.5s 3 both;
 }
 
 @keyframes sheenMove {
@@ -209,6 +163,90 @@ body {
 
 .float-in {
   animation: floatIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1s both;
+}
+
+/* Entrada do topo: só CSS, roda assim que a página aparece, sem esperar o JS */
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes enterBlur {
+  from {
+    opacity: 0;
+    scale: 1.04;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes enterWord {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.enter-up,
+.enter-blur,
+.enter-word {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--d, 0ms);
+}
+
+.enter-up {
+  animation-name: enterUp;
+}
+
+.enter-blur {
+  animation-name: enterBlur;
+}
+
+.enter-word {
+  display: inline-block;
+  animation-name: enterWord;
+}
+
+.draw-line {
+  stroke-dasharray: 1;
+  animation: drawLine 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+}
+
+/* Rede de segurança: se o JS não terminar de carregar em 2,5 s,
+   o script do layout põe "reveal-all" e tudo aparece. */
+.reveal-all [data-reveal] {
+  opacity: 1 !important;
+  translate: none !important;
+  transform: none !important;
+  scale: none !important;
+  filter: none !important;
 }
 
 .carousel-img {

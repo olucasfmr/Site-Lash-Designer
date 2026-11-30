@@ -54,8 +54,23 @@ export default function RootLayout({ children }) {
     <html
       lang="pt-BR"
       className={`${cormorant.variable} ${urbanist.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');setTimeout(function(){var d=document.documentElement;if(!d.dataset.hydrated)d.classList.add('reveal-all')},2500);",
+          }}
+        />
+      </head>
       <body className="bg-offwhite font-body font-light text-cafe antialiased">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-cafe focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-offwhite"
+        >
+          Pular para o conteúdo
+        </a>
         {children}
       </body>
     </html>

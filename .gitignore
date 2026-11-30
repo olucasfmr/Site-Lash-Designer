@@ -1,6 +1,7 @@
 node_modules
 .next
 out
+public/fotos/_otimizadas
 npm-debug.log*
 .DS_Store
 .claude/

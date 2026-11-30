@@ -27,7 +27,7 @@ export default function Contact() {
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-2 rounded-full bg-cafe px-5 py-2.5 text-xs font-medium tracking-wide text-offwhite transition-transform hover:scale-105"
+          className="mt-4 inline-flex items-center gap-2 rounded-full bg-cafe px-5 py-3.5 text-xs font-medium tracking-wide text-offwhite transition-transform hover:scale-105"
         >
           <WhatsAppIcon className="h-3.5 w-3.5" />
           {contact.phone}
@@ -43,7 +43,7 @@ export default function Contact() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram da Izabel Karine"
-          className="mt-4 inline-block text-sm font-medium text-cafe underline decoration-taupe underline-offset-4 transition-colors hover:text-cafe/70"
+          className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-cafe underline decoration-taupe underline-offset-4 transition-colors hover:text-cafe/70"
         >
           {contact.instagram}
         </a>
@@ -99,7 +99,7 @@ export default function Contact() {
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-taupe/25 text-cafe transition-colors duration-300 group-hover:bg-taupe/40">
                 <card.icon className="h-5 w-5" />
               </span>
-              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-cafe/50">
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-cafe/65">
                 {card.label}
               </p>
               {card.content}
@@ -110,14 +110,6 @@ export default function Contact() {
 
       <Reveal delay={150}>
         <div className="relative mt-14 overflow-hidden rounded-[2.5rem] bg-cafe px-8 py-14 text-center md:mt-16 md:px-16 md:py-20">
-          <div
-            className="blob-a absolute -left-20 -top-20 h-64 w-64 rounded-full bg-offwhite/5 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="blob-b absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-taupe/15 blur-3xl"
-            aria-hidden="true"
-          />
           <div className="relative">
             <Reveal delay={100}>
               <h3 className="mx-auto max-w-xl font-display text-3xl font-medium leading-tight text-offwhite md:text-4xl">

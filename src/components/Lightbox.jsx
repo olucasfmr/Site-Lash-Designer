@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./Icons";
 
 export default function Lightbox({ photos, name, onClose }) {
@@ -13,11 +13,41 @@ export default function Lightbox({ photos, name, onClose }) {
   );
   const next = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
 
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const touchX = useRef(null);
+
+  // Ao abrir, o foco vai para "Fechar"; ao fechar, volta para quem abriu.
+  useEffect(() => {
+    const opener = document.activeElement;
+    closeRef.current?.focus();
+    return () => {
+      if (opener && typeof opener.focus === "function") opener.focus();
+    };
+  }, []);
+
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === "Escape") onClose();
       if (event.key === "ArrowLeft") prev();
       if (event.key === "ArrowRight") next();
+      // Mantém o Tab dentro do visualizador.
+      if (event.key === "Tab" && dialogRef.current) {
+        const items = [...dialogRef.current.querySelectorAll("button:not([tabindex='-1'])")];
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        } else if (!dialogRef.current.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -27,12 +57,28 @@ export default function Lightbox({ photos, name, onClose }) {
     };
   }, [onClose, prev, next]);
 
+  // Deslizar o dedo para os lados troca a foto.
+  const onTouchStart = (event) => {
+    touchX.current = event.touches[0].clientX;
+  };
+  const onTouchEnd = (event) => {
+    if (touchX.current === null || total < 2) return;
+    const dx = event.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) < 40) return;
+    if (dx > 0) prev();
+    else next();
+  };
+
   return (
     <div
+      ref={dialogRef}
       className="anim-fade fixed inset-0 z-[60] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={name}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <button
         type="button"
@@ -76,6 +122,7 @@ export default function Lightbox({ photos, name, onClose }) {
         </>
       )}
       <button
+        ref={closeRef}
         type="button"
         onClick={onClose}
         className="absolute right-3 top-3 z-20 rounded-full border border-offwhite/20 bg-offwhite/10 p-3 text-offwhite transition-colors hover:bg-offwhite/20 md:right-6 md:top-6"

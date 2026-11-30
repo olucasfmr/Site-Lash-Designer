@@ -2,7 +2,6 @@ import { about } from "@/config";
 import Carousel from "./Carousel";
 import Reveal from "./Reveal";
 import Section, { SectionHeading } from "./Section";
-import { SparkleIcon } from "./Icons";
 
 export default function About() {
   return (
@@ -43,11 +42,11 @@ export default function About() {
         {about.values.map((value, index) => (
           <Reveal key={value.name} delay={index * 80} className="h-full">
             <div className="h-full rounded-2xl border border-greige/60 bg-cream p-4 text-center md:p-6">
-              <SparkleIcon className="mx-auto h-4 w-4 text-taupe" />
-              <h3 className="mt-2 font-display text-lg font-medium md:text-xl">
+              <span className="mx-auto block h-px w-8 bg-taupe" aria-hidden="true" />
+              <h3 className="mt-3font-display text-lg font-medium md:text-xl">
                 {value.name}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-cafe/60">
+              <p className="mt-1 text-sm leading-relaxed text-cafe/75">
                 {value.description}
               </p>
             </div>

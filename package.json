@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/otimizar-fotos.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/otimizar-fotos.mjs",
     "build": "next build"
   },
   "dependencies": {
@@ -13,6 +15,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.1.0"
   }
 }

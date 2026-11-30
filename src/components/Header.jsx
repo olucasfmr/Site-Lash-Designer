@@ -9,6 +9,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(null);
   const menuRef = useRef(null);
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -35,10 +37,36 @@ export default function Header() {
     };
   }, [menuOpen]);
 
+  // Menu do celular: fecha com Esc ou toque fora e trava a rolagem por trás.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onDocClick = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onDocClick);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onDocClick);
+    };
+  }, [open]);
+
   const flatNav = nav.flatMap((item) => (item.children ? item.children : [item]));
 
   return (
     <header
+      ref={headerRef}
       className={`header-in fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-greige/60 bg-offwhite/90 shadow-sm backdrop-blur"
@@ -111,9 +139,10 @@ export default function Header() {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setOpen(!open)}
-          className="text-cafe md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center text-cafe md:hidden"
           aria-expanded={open}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
         >

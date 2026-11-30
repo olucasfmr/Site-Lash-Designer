@@ -1,17 +1,9 @@
-"use client";
+import { Fragment } from "react";
 
-import { Fragment, useEffect, useState } from "react";
-
-const EASE = "cubic-bezier(0.22,1,0.36,1)";
-
-export default function AnimatedWords({ text, accentWord }) {
-  const [on, setOn] = useState(false);
+// Título do topo: cada palavra entra em sequência só com CSS (classe enter-word),
+// então aparece mesmo antes do JavaScript carregar.
+export default function AnimatedWords({ text, accentWord, startDelay = 100 }) {
   const words = text.split(" ");
-
-  useEffect(() => {
-    const id = window.setTimeout(() => setOn(true), 200);
-    return () => window.clearTimeout(id);
-  }, []);
 
   return (
     <>
@@ -21,12 +13,8 @@ export default function AnimatedWords({ text, accentWord }) {
         return (
           <Fragment key={`${word}-${i}`}>
             <span
-              className={`inline-block transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                on
-                  ? "translate-y-0 scale-100 opacity-100 blur-[0px]"
-                  : "translate-y-4 scale-[0.98] opacity-0 blur-[6px]"
-              }`}
-              style={{ transitionDelay: `${i * 65}ms` }}
+              className="enter-word"
+              style={{ "--d": `${startDelay + i * 65}ms` }}
             >
               {isAccent ? (
                 <em className="relative inline-block font-medium">
@@ -44,12 +32,7 @@ export default function AnimatedWords({ text, accentWord }) {
                       strokeWidth="2.5"
                       vectorEffect="non-scaling-stroke"
                       pathLength="1"
-                      className="stroke-taupe"
-                      style={{
-                        strokeDasharray: 1,
-                        strokeDashoffset: on ? 0 : 1,
-                        transition: `stroke-dashoffset 0.9s ${EASE} 1.25s`,
-                      }}
+                      className="draw-line stroke-taupe"
                     />
                   </svg>
                 </em>
