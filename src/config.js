@@ -1,6 +1,6 @@
 // =====================================================================
 // IZABEL KARINE · LASH DESIGN — Configuração do site
-// Edite aqui textos, preços, fotos, depoimentos e contatos.
+// Edite aqui textos, preços, fotos, dúvidas frequentes e contatos.
 // Não é preciso mexer em nenhum outro arquivo do site.
 // =====================================================================
 
@@ -41,7 +41,7 @@ export const nav = [
       { label: "Cursos", href: "#cursos" },
     ],
   },
-  { label: "Depoimentos", href: "#depoimentos" },
+  { label: "Dúvidas", href: "#duvidas" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -310,25 +310,153 @@ export const courses = {
   },
 };
 
-// Depoimentos de clientes
-export const testimonials = {
-  overline: "Depoimentos",
-  title: "Quem vive a experiência, recomenda",
-  items: [
+// Dúvidas frequentes — cada categoria vira uma aba.
+// Respostas marcadas com "CONFIRMAR" são rascunho: revise antes de publicar.
+export const faq = {
+  overline: "Dúvidas",
+  title: "Perguntas frequentes",
+  more: "Não encontrou sua dúvida?",
+  moreCta: "Pergunte no WhatsApp",
+  categories: [
     {
-      name: "Mariana C.",
-      detail: "Fox Eyes",
-      text: "A Izabel transformou meu olhar! O atendimento é impecável, ela explicou tudo com calma e o efeito do Fox Eyes ficou exatamente como eu queria: natural e com aquele lifting.",
+      id: "procedimentos",
+      label: "Procedimentos",
+      items: [
+        {
+          // CONFIRMAR: tempo médio de aplicação
+          q: "Quanto tempo leva uma aplicação de cílios?",
+          a: "Em média de 2 a 3 horas, dependendo da técnica e do volume. A manutenção costuma ser mais rápida.",
+        },
+        {
+          // CONFIRMAR: intervalo de manutenção e Mega Volume sem manutenção
+          q: "De quanto em quanto tempo faço a manutenção?",
+          a: "O ideal é a cada 20 dias, enquanto ainda resta boa parte dos fios. O Mega Volume não tem manutenção.",
+        },
+        {
+          q: "A extensão estraga os cílios naturais?",
+          a: "Não, quando a aplicação é bem feita: cada fio é colado a um único fio natural, sem pesar, e o adesivo não encosta na pele. O que mais protege seus cílios são os cuidados em casa e não puxar os fios.",
+        },
+        {
+          // CONFIRMAR: cuidados pós-aplicação (24 h sem molhar)
+          q: "Quais cuidados devo ter depois da aplicação?",
+          a: "Não molhe os cílios nas primeiras 24 horas, evite demaquilante oleoso e rímel na região, não esfregue os olhos e penteie os fios todos os dias com a escovinha.",
+        },
+        {
+          q: "Como escolher entre as técnicas de cílios?",
+          a: "O Volume Brasileiro tem resultado mais natural, o Volume Americano 5D deixa o olhar mais cheio, o Fox Eyes alonga o canto externo e o Mega Volume é para quem quer o máximo de densidade. No atendimento, a Izabel indica a técnica que combina com o seu olhar e com os seus fios.",
+        },
+        {
+          q: "Qual a diferença entre Micropigmentação Shadow e Fios?",
+          a: "A Shadow usa micropixels para um efeito esfumado, como uma sobrancelha levemente maquiada. A Fios desenha traços finos que imitam pelos naturais. As duas custam a partir de R$ 400,00.",
+        },
+        {
+          // CONFIRMAR: anestésico, duração e retoque
+          q: "A micropigmentação dói? Quanto tempo dura?",
+          a: "É usado anestésico tópico, então o desconforto é pequeno. O resultado dura de 1 a 2 anos, conforme a pele e os cuidados, e o retoque é feito cerca de 30 dias depois.",
+        },
+        {
+          // CONFIRMAR: duração do Brow Lamination
+          q: "Quanto tempo dura o Brow Lamination?",
+          a: "De 4 a 6 semanas, dependendo do crescimento dos fios e dos cuidados em casa.",
+        },
+        {
+          // CONFIRMAR: contraindicações
+          q: "Quem não pode fazer os procedimentos?",
+          a: "Gestantes, quem faz quimioterapia, tem alergia ao adesivo ou está com alguma inflamação nos olhos deve conversar antes. Na dúvida, chame no WhatsApp antes de agendar.",
+        },
+      ],
     },
     {
-      name: "Fernanda L.",
-      detail: "Brow Lamination",
-      text: "Simplesmente a melhor! Minhas sobrancelhas nunca estiveram tão alinhadas e preenchidas. A laminação deixou os fios super definidos e o resultado ficou natural, do jeito que eu queria.",
+      id: "agendamento",
+      label: "Agendamento e pagamento",
+      items: [
+        {
+          q: "Como faço para agendar?",
+          a: "Pelo WhatsApp, em qualquer botão Agendar do site. O atendimento é somente com hora marcada.",
+        },
+        {
+          // CONFIRMAR: formas de pagamento
+          q: "Quais são as formas de pagamento?",
+          a: "Pix, dinheiro e cartão de débito ou crédito.",
+        },
+        {
+          // CONFIRMAR: existe sinal?
+          q: "Preciso pagar sinal para reservar o horário?",
+          a: "Sim. Um sinal via Pix garante o seu horário e é descontado do valor do procedimento.",
+        },
+        {
+          // CONFIRMAR: tolerância de atraso
+          q: "E se eu me atrasar?",
+          a: "A tolerância é de 15 minutos. Depois disso, pode ser preciso remarcar para não atrasar as próximas clientes.",
+        },
+        {
+          // CONFIRMAR: antecedência para cancelar ou remarcar
+          q: "Posso cancelar ou remarcar?",
+          a: "Pode, avisando pelo WhatsApp com pelo menos 24 horas de antecedência.",
+        },
+        {
+          q: "Por que o valor pode mudar?",
+          a: "Os valores podem variar conforme a técnica indicada para você. Os detalhes são confirmados no WhatsApp antes do atendimento.",
+        },
+      ],
     },
     {
-      name: "Paula R.",
-      detail: "Volume brasileiro",
-      text: "Saio de lá renovada. O espaço é acolhedor e o cuidado com cada detalhe faz toda a diferença no resultado.",
+      id: "cursos",
+      label: "Cursos e mentoria",
+      items: [
+        {
+          q: "Qual curso é para mim?",
+          a: "O Iniciante é para quem quer começar na extensão de cílios: 2 dias de imersão presencial. A Especialização é para quem já atende e quer se destacar: 1 dia intensivo, das 8h às 18h.",
+        },
+        {
+          q: "Preciso ter experiência para o curso Iniciante?",
+          a: "Não. O curso começa pela teoria completa e passa por acoplagem, controle de adesivo e prática em modelo real.",
+        },
+        {
+          q: "O que está incluso no curso Iniciante?",
+          a: "Kit Iniciante com material novo, apostila e certificado, além de aulas de marketing para atrair clientes e de finanças, com precificação e MEI.",
+        },
+        {
+          q: "O que ganho depois da Especialização?",
+          a: "Uma hora de mentoria exclusiva 30 dias depois do curso, para tirar as dúvidas que surgirem nos seus atendimentos.",
+        },
+        {
+          q: "Quanto custam os cursos?",
+          a: "A Especialização custa R$ 800,00 e o Iniciante R$ 1.000,00, à vista ou em até 12x no cartão.",
+        },
+        {
+          q: "Quando são as próximas turmas?",
+          a: "As datas são combinadas pelo WhatsApp. Chame para saber a próxima turma.",
+        },
+      ],
+    },
+    {
+      id: "localizacao",
+      label: "Localização e atendimento",
+      items: [
+        {
+          q: "Onde fica o atendimento?",
+          a: "Em dois estúdios: o Studio Lauro de Freitas, no MAG Empresarial sala 201 A, e o Studio Salvador, no Imbuí Torres Center. Os links do mapa estão na seção Contato e no rodapé.",
+        },
+        {
+          q: "Quais são os horários?",
+          a: "De terça a sábado, das 9h às 18h, somente com hora marcada.",
+        },
+        {
+          q: "Como escolho o estúdio?",
+          a: "Na hora de agendar pelo WhatsApp, é só dizer qual fica melhor para você.",
+        },
+        {
+          // CONFIRMAR: atende a domicílio?
+          q: "Vocês atendem a domicílio?",
+          a: "Não. O atendimento é feito só nos estúdios, onde estão os materiais e a iluminação certa para o procedimento.",
+        },
+        {
+          // CONFIRMAR: estacionamento nos dois locais
+          q: "Tem estacionamento?",
+          a: "Sim, os dois estúdios ficam em centros empresariais com estacionamento no local.",
+        },
+      ],
     },
   ],
 };

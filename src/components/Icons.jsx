@@ -76,15 +76,17 @@ export function ClockIcon({ className = "" }) {
   );
 }
 
-export function StarIcon({ className = "" }) {
+export function PlusIcon({ className = "" }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
       className={className}
       aria-hidden="true"
     >
-      <path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.5 6.7L12 16.9 5.9 20.2l1.5-6.7L2.2 8.9l6.9-.6L12 2z" />
+      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
     </svg>
   );
 }
