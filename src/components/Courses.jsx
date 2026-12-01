@@ -92,10 +92,6 @@ export default function Courses() {
           do tablet em diante vira uma faixa larga */}
       <Reveal>
         <div className="relative mx-auto mt-8 max-w-sm md:mt-6 md:max-w-5xl">
-          <div
-            className="absolute -inset-3 rounded-[2.5rem] border border-taupe md:hidden"
-            aria-hidden="true"
-          />
           <ExpandingGallery
             photos={students.photos}
             alt="Alunas em ação"
