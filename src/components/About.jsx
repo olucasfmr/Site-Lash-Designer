@@ -1,5 +1,5 @@
 import { about } from "@/config";
-import Carousel from "./Carousel";
+import ExpandingGallery from "./ExpandingGallery";
 import Reveal from "./Reveal";
 import Section, { SectionHeading } from "./Section";
 
@@ -29,10 +29,10 @@ export default function About() {
               className="absolute -inset-3 rounded-[2.5rem] border border-taupe"
               aria-hidden="true"
             />
-            <Carousel
+            <ExpandingGallery
               photos={about.photos}
               alt={about.alt}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-greige/60 shadow-xl shadow-cafe/10"
+              className="relative aspect-[4/5] w-full"
             />
           </div>
         </Reveal>
@@ -43,7 +43,7 @@ export default function About() {
           <Reveal key={value.name} delay={index * 80} className="h-full">
             <div className="h-full rounded-2xl border border-greige/60 bg-cream p-4 text-center md:p-6">
               <span className="mx-auto block h-px w-8 bg-taupe" aria-hidden="true" />
-              <h3 className="mt-3font-display text-lg font-medium md:text-xl">
+              <h3 className="mt-3 font-display text-lg font-medium md:text-xl">
                 {value.name}
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-cafe/75">

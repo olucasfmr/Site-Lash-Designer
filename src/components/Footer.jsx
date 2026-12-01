@@ -7,7 +7,7 @@ const linkClass =
 function Column({ title, children }) {
   return (
     <nav aria-label={title}>
-      <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-offwhite/60">
+      <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-offwhite/75">
         {title}
       </h3>
       <ul className="mt-3 flex flex-col">{children}</ul>
@@ -93,7 +93,7 @@ export default function Footer() {
                     <PinIcon className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <span className="block">{place.name}</span>
-                      <span className="block text-xs text-offwhite/60 underline decoration-offwhite/25 underline-offset-4 group-hover:decoration-offwhite/60">
+                      <span className="block text-xs text-offwhite/75 underline decoration-offwhite/25 underline-offset-4 group-hover:decoration-offwhite/60">
                         {place.address}
                       </span>
                     </span>

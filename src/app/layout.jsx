@@ -65,7 +65,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="bg-offwhite font-body font-light text-cafe antialiased">
+      <body className="bg-offwhite font-body text-cafe antialiased">
         <a
           href="#conteudo"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-cafe focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-offwhite"

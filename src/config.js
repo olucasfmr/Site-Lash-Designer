@@ -34,14 +34,9 @@ export const nav = [
   { label: "Início", href: "#inicio" },
   { label: "Sobre", href: "#sobre" },
   { label: "Galeria", href: "#galeria" },
-  {
-    label: "Serviços",
-    children: [
-      { label: "Pacotes", href: "#pacotes" },
-      { label: "Cursos", href: "#cursos" },
-    ],
-  },
+  { label: "Valores", href: "#pacotes" },
   { label: "Dúvidas", href: "#duvidas" },
+  { label: "Cursos", href: "#cursos" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -49,7 +44,8 @@ export const nav = [
 // "recorte" é a mesma foto de "foto" com o fundo removido (PNG do mesmo tamanho):
 // ela fica na frente do nome que passa rolando.
 export const hero = {
-  title: "Izabel Karine · Lash Design — cílios e sobrancelhas em Salvador e Lauro de Freitas",
+  title: "Cílios e sobrancelhas sob medida, em Salvador e Lauro de Freitas",
+  pricesLink: { label: "Ver valores", href: "#pacotes" },
   marquee: "Izabel Karine — Lash Design",
   photo: "/fotos/izabel/1.jpg",
   cutout: "/fotos/izabel/fundo-removido.png",
@@ -94,12 +90,21 @@ export const about = {
 
 // Galeria de trabalhos — cada modelo corresponde a uma pasta
 // "fotos/trabalhos/{id}/" e "photos" lista as fotos dessa pasta (capa = primeira).
+// Cada modelo tem uma categoria (filtro). A grade mostra as 3 primeiras
+// fotos de cada modelo; as demais aparecem na foto ampliada.
 export const gallery = {
   overline: "Portfólio",
   title: "Galeria de trabalhos",
+  perModel: 3,
+  filters: [
+    { id: "todos", label: "Todos" },
+    { id: "cilios", label: "Cílios" },
+    { id: "sobrancelhas", label: "Sobrancelhas" },
+  ],
   models: [
     {
       id: "volume-brasileiro",
+      category: "cilios",
       name: "Volume Brasileiro",
       photos: [
         "/fotos/trabalhos/volume-brasileiro/1.jpeg",
@@ -111,6 +116,7 @@ export const gallery = {
     },
     {
       id: "volume-brasileiro-marrom",
+      category: "cilios",
       name: "Volume Brasileiro Marrom",
       photos: [
         "/fotos/trabalhos/volume-brasileiro-marrom/1.jpeg",
@@ -121,7 +127,8 @@ export const gallery = {
     },
     {
       id: "volume-americano",
-      name: "Volume Americano",
+      category: "cilios",
+      name: "Volume Americano 5D",
       photos: [
         "/fotos/trabalhos/volume-americano/1.jpeg",
         "/fotos/trabalhos/volume-americano/2.jpeg",
@@ -132,6 +139,7 @@ export const gallery = {
     },
     {
       id: "fox-eyes",
+      category: "cilios",
       name: "Fox Eyes",
       photos: [
         "/fotos/trabalhos/fox-eyes/1.jpeg",
@@ -142,6 +150,7 @@ export const gallery = {
     },
     {
       id: "mega-volume",
+      category: "cilios",
       name: "Mega Volume",
       photos: [
         "/fotos/trabalhos/mega-volume/1.jpeg",
@@ -151,6 +160,7 @@ export const gallery = {
     },
     {
       id: "micropigmentacao",
+      category: "sobrancelhas",
       name: "Micropigmentação",
       photos: [
         "/fotos/trabalhos/micropigmentacao/1.jpeg",
@@ -161,6 +171,7 @@ export const gallery = {
     },
     {
       id: "micropigmentacao-fios",
+      category: "sobrancelhas",
       name: "Micropigmentação Fios",
       photos: [
         "/fotos/trabalhos/micropigmentacao-fios/1.jpeg",
@@ -169,6 +180,7 @@ export const gallery = {
     },
     {
       id: "brow-lamination",
+      category: "sobrancelhas",
       name: "Brow Lamination",
       photos: [
         "/fotos/trabalhos/brow-lamination/1.jpeg",
@@ -183,10 +195,17 @@ export const packages = {
   overline: "Pacotes e valores",
   title: "Escolha o seu momento de cuidado",
   note: "Os valores podem variar conforme a técnica indicada para você. Confirme os detalhes no WhatsApp.",
+  // Aparece logo abaixo do título, antes dos cards
+  deposit: "Para reservar o horário é cobrado um sinal de R$ 40,00, descontado no valor do procedimento.",
+  groups: [
+    { id: "cilios", label: "Extensão de cílios" },
+    { id: "sobrancelhas", label: "Sobrancelhas" },
+  ],
   cta: "Agendar",
   items: [
     {
       name: "Fox Eyes",
+      category: "cilios",
       description:
         "É uma técnica que alonga e levanta o olhar, com foco no canto externo. Manutenção entre 20 dias.",
       price: "R$ 175,00",
@@ -195,6 +214,7 @@ export const packages = {
     },
     {
       name: "Volume Americano 5D",
+      category: "cilios",
       description:
         "É uma técnica de extensão de cílios que utiliza feixes pré-montados com 5 fios ultrafinos entrelaçados em uma mesma base em formato de W.",
       price: "R$ 165,00",
@@ -203,6 +223,7 @@ export const packages = {
     },
     {
       name: "Volume Brasileiro",
+      category: "cilios",
       description:
         "É uma técnica de extensão de cílios que utiliza fios sintéticos em formato de \"Y\". Manutenção entre 20 dias.",
       price: "R$ 155,00",
@@ -211,6 +232,7 @@ export const packages = {
     },
     {
       name: "Volume Brasileiro Marrom",
+      category: "cilios",
       description:
         "É uma técnica de extensão de cílios que utiliza fios sintéticos em formato de \"Y\" Marrom. Manutenção entre 20 dias.",
       price: "R$ 150,00",
@@ -219,14 +241,17 @@ export const packages = {
     },
     {
       name: "Mega Volume",
+      category: "cilios",
       description:
         "É uma técnica de extensão de cílios focada em máxima densidade, preenchimento e acabamento escuro sem sobrecarregar os fios naturais.",
       price: "R$ 200,00",
-      maintenance: null,
+      // false = mostra "Sem manutenção" (técnica capping); null = não mostra a linha
+      maintenance: false,
       featured: false,
     },
     {
       name: "Micropigmentação Shadow",
+      category: "sobrancelhas",
       description:
         "É uma técnica de preenchimento de sobrancelhas que utiliza micropixels para criar um efeito esfumado e degradê, simulando o visual de uma sobrancelha levemente maquiada.",
       pricePrefix: "A partir de:",
@@ -236,6 +261,7 @@ export const packages = {
     },
     {
       name: "Micropigmentação Fios",
+      category: "sobrancelhas",
       description:
         "É uma técnica de preenchimento de sobrancelhas que desenha traços finos e direcionados para imitar pelos naturais.",
       pricePrefix: "A partir de:",
@@ -245,6 +271,7 @@ export const packages = {
     },
     {
       name: "Brow Lamination",
+      category: "sobrancelhas",
       description:
         "Alinhar, modelar e fixar os fios das sobrancelhas para cima, criando um efeito de maior volume, densidade e aspecto penteado.",
       price: "R$ 150,00",
@@ -262,7 +289,7 @@ export const courses = {
   cards: [
     {
       tag: "Especialização",
-      name: "I.K. Lash Power",
+      name: "I.K. Lash Power Especialização",
       subtitle: "Para quem já atende e quer se destacar no mercado.",
       description:
         "Curso intensivo de 1 dia (08h às 18h) com teoria + prática para você atender com segurança e qualidade.",
@@ -281,7 +308,7 @@ export const courses = {
     },
     {
       tag: "Iniciante",
-      name: "I.K. Lash Power",
+      name: "I.K. Lash Power Iniciante",
       subtitle: "Sua virada de chave na extensão de cílios.",
       description:
         "2 dias de imersão presencial. Você aprende técnica, prática e mentalidade de empresária. Aqui você não aprende só a colocar cílios, aprende a viver de cílios.",
@@ -479,7 +506,7 @@ export const locations = {
     },
     {
       name: "Studio Salvador",
-      address: "Imbui Torres Center",
+      address: "Imbuí Torres Center",
       mapsUrl: "https://maps.app.goo.gl/iv4DgjnJtW5wgNiF6",
     },
   ],

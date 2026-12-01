@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./Icons";
+import { fotoLeve, usarOriginalSeFalhar } from "@/lib/foto";
 
-export default function Lightbox({ photos, name, onClose }) {
-  const [index, setIndex] = useState(0);
+export default function Lightbox({ photos, name, onClose, start = 0 }) {
+  const [index, setIndex] = useState(start);
   const total = photos.length;
 
   const prev = useCallback(
@@ -89,13 +90,15 @@ export default function Lightbox({ photos, name, onClose }) {
       />
       <figure className="anim-zoom relative z-10 flex max-w-3xl flex-col items-center">
         <img
-          src={photos[index]}
+          key={photos[index]}
+          src={fotoLeve(photos[index])}
+          onError={usarOriginalSeFalhar(photos[index])}
           alt={`${name} — foto ${index + 1}`}
           className="max-h-[76vh] w-auto max-w-full rounded-xl border border-offwhite/20 object-contain shadow-2xl"
         />
         <figcaption className="mt-4 text-center">
           <p className="font-display text-lg italic text-offwhite">{name}</p>
-          <p className="mt-1 text-xs tracking-widest text-offwhite/60">
+          <p className="mt-1 text-xs tracking-widest text-offwhite/75">
             {index + 1} / {total}
           </p>
         </figcaption>

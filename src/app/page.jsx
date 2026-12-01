@@ -19,8 +19,8 @@ export default function Home() {
         <About />
         <Gallery />
         <Packages />
-        <Courses />
         <FAQ />
+        <Courses />
         <Contact />
       </main>
       <Footer />

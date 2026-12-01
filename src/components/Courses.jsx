@@ -1,11 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { courses, whatsappLink } from "@/config";
 import Reveal from "./Reveal";
 import Section, { SectionHeading } from "./Section";
-import Lightbox from "./Lightbox";
-import { fotoLeve, usarOriginalSeFalhar } from "@/lib/foto";
+import ExpandingGallery from "./ExpandingGallery";
 import { CheckIcon, WhatsAppIcon } from "./Icons";
 
 function CourseCard({ card, delay }) {
@@ -35,8 +33,8 @@ function CourseCard({ card, delay }) {
           ))}
         </ul>
 
-        <div className="mt-5 rounded-2xl border border-greige/50 bg-cream p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cafe/70">
+        <div className="mt-6 border-t border-greige/70 pt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cafe/80">
             Bônus
           </p>
           <ul className="mt-2 flex flex-col gap-1.5">
@@ -54,7 +52,7 @@ function CourseCard({ card, delay }) {
 
         <div className="mt-auto pt-6">
           <p className="font-display text-3xl font-medium">{card.price}</p>
-          <p className="mt-1 text-sm text-cafe/60">{card.payment}</p>
+          <p className="mt-1 text-sm text-cafe/75">{card.payment}</p>
         </div>
         <a
           href={whatsappLink(card.message)}
@@ -71,7 +69,6 @@ function CourseCard({ card, delay }) {
 }
 
 export default function Courses() {
-  const [open, setOpen] = useState(false);
   const students = courses.students;
 
   return (
@@ -91,45 +88,23 @@ export default function Courses() {
       <p className="mt-14 text-center font-display text-xl italic text-cafe/80 md:text-2xl">
         {students.title}
       </p>
-      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
-        {students.photos.map((photo, index) => (
-          <Reveal key={photo} delay={(index % 3) * 80}>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="group relative block w-full overflow-hidden rounded-2xl border border-greige/60 bg-offwhite"
-              aria-label="Ampliar: Alunas em ação"
-            >
-              <span className="block aspect-[4/5] overflow-hidden">
-                <img
-                  src={fotoLeve(photo)}
-                  onError={usarOriginalSeFalhar(photo)}
-                  alt={`Alunas em ação — foto ${index + 1}`}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </span>
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-cafe/85 via-cafe/40 to-transparent px-4 pb-3 pt-10">
-                <span className="font-display text-sm italic text-offwhite md:text-base">
-                  Alunas em ação
-                </span>
-                <span className="mb-0.5 hidden text-[10px] tracking-[0.25em] text-offwhite/70 md:block">
-                  VER
-                </span>
-              </span>
-            </button>
-          </Reveal>
-        ))}
-      </div>
+      {/* No celular: mesmo formato do "Sobre mim" (4:5, moldura taupe);
+          do tablet em diante vira uma faixa larga */}
+      <Reveal>
+        <div className="relative mx-auto mt-8 max-w-sm md:mt-6 md:max-w-5xl">
+          <div
+            className="absolute -inset-3 rounded-[2.5rem] border border-taupe md:hidden"
+            aria-hidden="true"
+          />
+          <ExpandingGallery
+            photos={students.photos}
+            alt="Alunas em ação"
+            caption="Alunas em ação"
+              className="relative aspect-[4/5] w-full md:aspect-auto md:h-[480px]"
+          />
+        </div>
+      </Reveal>
 
-      {open && (
-        <Lightbox
-          photos={students.photos}
-          name="Alunas em ação"
-          onClose={() => setOpen(false)}
-        />
-      )}
     </Section>
   );
 }

@@ -30,6 +30,40 @@ body {
   color: var(--cafe);
 }
 
+/* Tudo que é clicável mostra a mãozinha (o preflight do Tailwind deixa
+   <button> com a seta); o que está desativado mostra "não permitido". */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* Quebra de linha cuidada: títulos equilibrados e parágrafos sem palavra
+   sozinha na última linha */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 ::selection {
   background: var(--taupe);
   color: var(--cafe);
@@ -332,12 +366,6 @@ body {
   transform: none !important;
   scale: none !important;
   filter: none !important;
-}
-
-.carousel-img {
-  transition-property: opacity, scale;
-  transition-duration: 700ms, 6500ms;
-  transition-timing-function: ease-out, linear;
 }
 
 @media (prefers-reduced-motion: reduce) {

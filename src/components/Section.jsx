@@ -19,7 +19,7 @@ export function SectionHeading({ overline, title, subtitle, center = true }) {
       }`}
     >
       <Reveal>
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-cafe/60">
+        <p className="text-xs font-medium uppercase tracking-[0.3em] text-cafe/80">
           {overline}
         </p>
         <h2 className="mt-3 font-display text-4xl font-medium leading-tight md:text-5xl">
@@ -34,7 +34,7 @@ export function SectionHeading({ overline, title, subtitle, center = true }) {
       </Reveal>
       {subtitle && (
         <Reveal delay={220}>
-          <p className="mt-5 text-base leading-relaxed text-cafe/70 md:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-cafe/75 md:text-lg">
             {subtitle}
           </p>
         </Reveal>

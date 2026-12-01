@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { locations } from "@/config";
 import { CloseIcon, PinIcon } from "./Icons";
 
-// Hook reutilizável do modal "Onde atendo" — usado tanto pelo pin do
-// rodapé quanto pelo card Endereço da seção de contato
+// Modal "Onde atendo", aberto pelo card Endereço da seção de contato.
 export function useLocationsModal() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
@@ -54,7 +53,6 @@ export function useLocationsModal() {
     };
   }, [open]);
 
-  // Abre o modal de endereços (chamado pelo pin do rodapé e pelo card Endereço)
   const abrirModalEnderecos = () => setOpen(true);
 
   const modal = open && (
@@ -97,7 +95,7 @@ export function useLocationsModal() {
                 <PinIcon className="h-4 w-4 shrink-0 text-taupe" />
                 {place.name}
               </p>
-              <p className="mt-1 text-sm text-cafe/70">{place.address}</p>
+              <p className="mt-1 text-sm text-cafe/80">{place.address}</p>
               <a
                 href={place.mapsUrl}
                 target="_blank"
@@ -114,27 +112,4 @@ export function useLocationsModal() {
   );
 
   return { triggerRef, abrirModalEnderecos, modal, open };
-}
-
-export default function LocationsPopover() {
-  const { triggerRef, abrirModalEnderecos, modal, open } = useLocationsModal();
-
-  return (
-    <>
-      {/* Pin no mesmo padrão visual dos outros ícones sociais */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={abrirModalEnderecos}
-        aria-label="Onde atendo"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className="rounded-full border border-offwhite/25 p-3 text-offwhite/80 transition-colors hover:bg-offwhite/10 hover:text-offwhite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offwhite/60 focus-visible:outline-offset-2"
-      >
-        <PinIcon className="h-5 w-5" />
-      </button>
-
-      {modal}
-    </>
-  );
 }

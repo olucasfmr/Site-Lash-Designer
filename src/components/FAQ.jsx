@@ -119,7 +119,7 @@ export default function FAQ() {
         ))}
       </div>
 
-      <p className="mt-10 text-center text-sm text-cafe/75">
+      <p className="mt-10 text-center text-sm text-cafe/80">
         {faq.more}{" "}
         <a
           href={whatsappLink("Olá! Tenho uma dúvida que não encontrei no site.")}

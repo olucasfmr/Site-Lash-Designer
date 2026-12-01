@@ -67,7 +67,7 @@ export default function Header() {
   // No topo o cabeçalho fica transparente sobre a foto café da Hero: logo e textos claros.
   const onHero = !scrolled;
   const linkColor = onHero
-    ? "text-offwhite/80 hover:text-offwhite"
+    ? "text-offwhite/90 hover:text-offwhite"
     : "text-cafe/75 hover:text-cafe";
 
   return (
@@ -80,7 +80,7 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:h-20 md:px-10">
-        <a href="#inicio" className="flex shrink-0 items-center" aria-label={site.name}>
+        <a href="#inicio" className="flex min-h-11 shrink-0 items-center" aria-label={site.name}>
           <img
             src={
               onHero

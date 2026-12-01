@@ -52,23 +52,28 @@ export default function Contact() {
     {
       icon: PinIcon,
       label: "Endereço",
-      // Card inteiro clicável: abre o mesmo modal de endereços do rodapé
+      // Card inteiro clicável: abre o modal com os links do mapa
       wrapperClass:
         "cursor-pointer transition-colors hover:border-taupe/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cafe/50 focus-visible:outline-offset-2",
       interactiveProps: {
         role: "button",
         tabIndex: 0,
-        "aria-label": "Ver endereços de atendimento",
         "aria-haspopup": "dialog",
         ref: triggerRef,
         onClick: abrirModalEnderecos,
         onKeyDown: onAddressKeyDown,
       },
       content: (
-        <div className="mt-4 text-sm leading-relaxed text-cafe/75">
+        <div className="mt-4 flex flex-col gap-3 text-sm leading-relaxed">
           {locations.places.map((place) => (
-            <p key={place.name}>{place.name}</p>
+            <p key={place.name}>
+              <span className="block font-medium text-cafe">{place.name}</span>
+              <span className="block text-cafe/75">{place.address}</span>
+            </p>
           ))}
+          <span className="text-xs font-medium text-cafe underline decoration-taupe underline-offset-4">
+            Ver no mapa
+          </span>
         </div>
       ),
     },
@@ -99,7 +104,7 @@ export default function Contact() {
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-taupe/25 text-cafe transition-colors duration-300 group-hover:bg-taupe/40">
                 <card.icon className="h-5 w-5" />
               </span>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-cafe/65">
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-cafe/80">
                 {card.label}
               </p>
               {card.content}
