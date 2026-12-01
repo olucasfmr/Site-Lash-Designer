@@ -92,7 +92,7 @@ export default function Header() {
           />
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Menu principal">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Menu principal">
           {nav.map((item) =>
             item.children ? (
               <div key={item.label} ref={menuRef} className="relative">
@@ -152,7 +152,7 @@ export default function Header() {
           ref={toggleRef}
           type="button"
           onClick={() => setOpen(!open)}
-          className={`-mr-2 flex h-11 w-11 items-center justify-center md:hidden ${
+          className={`-mr-2 flex h-11 w-11 items-center justify-center lg:hidden ${
             onHero ? "text-offwhite" : "text-cafe"
           }`}
           aria-expanded={open}
@@ -163,7 +163,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="anim-fade border-b border-greige/60 bg-offwhite px-5 pb-6 pt-2 md:hidden">
+        <div className="anim-fade border-b border-greige/60 bg-offwhite px-5 pb-6 pt-2 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Menu principal">
             {flatNav.map((item) => (
               <a

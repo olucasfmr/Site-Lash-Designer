@@ -72,7 +72,7 @@ export default function Packages() {
                   {group.label}
                 </h3>
               </Reveal>
-              <div className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 md:gap-6 lg:grid-cols-3 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
                 {items.map((item, index) => (
                   <PackageCard key={item.name} item={item} delay={(index % 3) * 60} />
                 ))}
