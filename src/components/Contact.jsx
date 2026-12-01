@@ -97,8 +97,9 @@ export default function Contact() {
       <div className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
         {cards.map((card, index) => (
           <Reveal key={card.label} delay={index * 80} className="h-full">
+            <div className="h-full rounded-[2rem] bg-cafe/[0.04] p-1.5 ring-1 ring-cafe/10">
             <div
-              className={`group h-full rounded-3xl border border-greige/60 bg-cream p-6 ${card.wrapperClass || ""}`}
+              className={`group h-full rounded-[calc(2rem-0.375rem)] border border-greige/60 bg-cream p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-colors duration-500 ${card.wrapperClass || ""}`}
               {...(card.interactiveProps || {})}
             >
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-taupe/25 text-cafe transition-colors duration-300 group-hover:bg-taupe/40">
@@ -108,6 +109,7 @@ export default function Contact() {
                 {card.label}
               </p>
               {card.content}
+            </div>
             </div>
           </Reveal>
         ))}

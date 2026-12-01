@@ -521,7 +521,7 @@ export const cta = {
 
 // Rodapé
 export const footer = {
-  logo: "logos/logo-claro-variacao-transparente.png",
+  logo: "logos/logo-claro-variacao-recortado.png",
   tagline: "Cuidado que realça o que há de mais bonito em você.",
   note: "Atendimento com hora marcada em Salvador e Lauro de Freitas.",
   credit: "Feito com cuidado.",

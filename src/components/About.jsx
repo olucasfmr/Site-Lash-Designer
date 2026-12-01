@@ -25,10 +25,6 @@ export default function About() {
 
         <Reveal delay={150}>
           <div className="relative mx-auto max-w-sm md:max-w-none">
-            <div
-              className="absolute -inset-3 rounded-[2.5rem] border border-taupe"
-              aria-hidden="true"
-            />
             <ExpandingGallery
               photos={about.photos}
               alt={about.alt}

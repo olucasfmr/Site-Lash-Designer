@@ -84,11 +84,11 @@ export default function Header() {
           <img
             src={
               onHero
-                ? "logos/logo-claro-variacao-transparente.png"
-                : "logos/logo-escuro-variacao-transparente.png"
+                ? "logos/logo-claro-variacao-recortado.png"
+                : "logos/logo-escuro-variacao-recortado.png"
             }
             alt={site.name}
-            className="h-10 w-52 object-cover md:h-12 md:w-60"
+            className="h-10 w-52 object-contain md:h-12 md:w-60"
           />
         </a>
 

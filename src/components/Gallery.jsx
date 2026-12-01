@@ -172,7 +172,13 @@ export default function Gallery() {
                 onPointerLeave={() =>
                   setHovered((h) => (h?.key === tile.key ? null : h))
                 }
-                onFocus={() => setHovered({ key: tile.key, x: 50, y: 50 })}
+                onFocus={(event) => {
+                  // Só o foco pelo teclado destaca a foto. Toque e volta do foco
+                  // depois de fechar a ampliada não deixam a foto colorida.
+                  if (event.currentTarget.matches(":focus-visible")) {
+                    setHovered({ key: tile.key, x: 50, y: 50 });
+                  }
+                }}
                 onBlur={() => setHovered((h) => (h?.key === tile.key ? null : h))}
                 aria-label={`Ampliar ${tile.model.name}, foto ${tile.photoIndex + 1}`}
                 className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border border-greige/60 bg-cream transition-[opacity,scale] duration-500 ease-out active:scale-[0.98]"

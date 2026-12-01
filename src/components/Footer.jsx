@@ -32,7 +32,7 @@ export default function Footer() {
             <img
               src={footer.logo}
               alt={site.name}
-              className="-ml-5 h-12 w-60 object-cover"
+              className="-ml-5 h-12 w-60 object-contain"
             />
             <p className="mt-6 max-w-xs font-display text-2xl leading-snug text-offwhite md:text-3xl">
               {footer.tagline}
@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
 
           {/* Painel de vidro leve: só CSS (translúcido + brilho na borda de cima) */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 rounded-3xl border border-offwhite/10 bg-offwhite/[0.04] p-6 shadow-[inset_0_1px_0_rgba(240,227,212,0.14)] backdrop-blur-sm md:grid-cols-4 md:p-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 rounded-3xl border border-offwhite/10 bg-offwhite/[0.04] p-6 shadow-[inset_0_1px_0_rgba(240,227,212,0.14)] md:grid-cols-4 md:p-8">
             <Column title="Navegação">
               {sections.map((item) => (
                 <li key={item.href}>
