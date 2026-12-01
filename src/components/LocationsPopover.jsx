@@ -43,12 +43,12 @@ export function useLocationsModal() {
 
     document.addEventListener("keydown", onKeyDown);
     // trava o scroll de fundo enquanto o modal está aberto
-    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     dialogRef.current?.focus();
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       // devolve o foco ao gatilho que abriu o modal
       triggerRef.current?.focus();
     };

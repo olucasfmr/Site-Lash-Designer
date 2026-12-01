@@ -51,18 +51,24 @@ export default function Header() {
         setOpen(false);
       }
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onDocClick);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onDocClick);
     };
   }, [open]);
 
   const flatNav = nav.flatMap((item) => (item.children ? item.children : [item]));
+
+  // No topo o cabeçalho fica transparente sobre a foto café da Hero: logo e textos claros.
+  const onHero = !scrolled;
+  const linkColor = onHero
+    ? "text-offwhite/80 hover:text-offwhite"
+    : "text-cafe/75 hover:text-cafe";
 
   return (
     <header
@@ -76,7 +82,11 @@ export default function Header() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:h-20 md:px-10">
         <a href="#inicio" className="flex shrink-0 items-center" aria-label={site.name}>
           <img
-            src="logos/logo-escuro-variacao-transparente.png"
+            src={
+              onHero
+                ? "logos/logo-claro-variacao-transparente.png"
+                : "logos/logo-escuro-variacao-transparente.png"
+            }
             alt={site.name}
             className="h-10 w-52 object-cover md:h-12 md:w-60"
           />
@@ -91,7 +101,7 @@ export default function Header() {
                   onClick={() =>
                     setMenuOpen(menuOpen === item.label ? null : item.label)
                   }
-                  className="inline-flex items-center gap-1 text-sm tracking-wide text-cafe/75 transition-colors hover:text-cafe"
+                  className={`inline-flex items-center gap-1 text-sm tracking-wide transition-colors ${linkColor}`}
                   aria-haspopup="true"
                   aria-expanded={menuOpen === item.label}
                 >
@@ -121,7 +131,7 @@ export default function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm tracking-wide text-cafe/75 transition-colors hover:text-cafe"
+                className={`text-sm tracking-wide transition-colors ${linkColor}`}
               >
                 {item.label}
               </a>
@@ -131,7 +141,7 @@ export default function Header() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-glass ml-2 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide"
+            className={`${onHero ? "btn-glass-light" : "btn-glass"} ml-2 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide`}
           >
             <WhatsAppIcon className="h-4 w-4" />
             Agendar
@@ -142,7 +152,9 @@ export default function Header() {
           ref={toggleRef}
           type="button"
           onClick={() => setOpen(!open)}
-          className="-mr-2 flex h-11 w-11 items-center justify-center text-cafe md:hidden"
+          className={`-mr-2 flex h-11 w-11 items-center justify-center md:hidden ${
+            onHero ? "text-offwhite" : "text-cafe"
+          }`}
           aria-expanded={open}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
         >

@@ -46,15 +46,15 @@ export const nav = [
 ];
 
 // Início da página (destaque)
+// "recorte" é a mesma foto de "foto" com o fundo removido (PNG do mesmo tamanho):
+// ela fica na frente do nome que passa rolando.
 export const hero = {
-  logo: "logos/logo-escuro-principal-transparente.png",
-  headline: "Cuidado que realça o que há de mais bonito em você.",
-  accentWord: "bonito",
-  subline:
-    "Cílios e sobrancelhas com atendimento personalizado, preciso e acolhedor.",
-  cta: "Agendar pelo WhatsApp",
-  secondaryCta: { label: "Ver pacotes", href: "#pacotes" },
-  note: "Atendimento com hora marcada",
+  title: "Izabel Karine · Lash Design — cílios e sobrancelhas em Salvador e Lauro de Freitas",
+  marquee: "Izabel Karine — Lash Design",
+  photo: "/fotos/izabel/1.jpg",
+  cutout: "/fotos/izabel/fundo-removido.png",
+  left: ["Extensão de cílios", "Micropigmentação", "Brow Lamination"],
+  right: ["Salvador e Lauro de Freitas", "Atendimento com hora marcada"],
 };
 
 // Seção "Sobre mim"

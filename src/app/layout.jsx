@@ -1,4 +1,5 @@
 import { Cormorant_Garamond, Urbanist } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { meta, site } from "@/config";
 
