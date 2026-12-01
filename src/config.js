@@ -311,7 +311,6 @@ export const courses = {
 };
 
 // Dúvidas frequentes — cada categoria vira uma aba.
-// Respostas marcadas com "CONFIRMAR" são rascunho: revise antes de publicar.
 export const faq = {
   overline: "Dúvidas",
   title: "Perguntas frequentes",
@@ -323,23 +322,20 @@ export const faq = {
       label: "Procedimentos",
       items: [
         {
-          // CONFIRMAR: tempo médio de aplicação
           q: "Quanto tempo leva uma aplicação de cílios?",
-          a: "Em média de 2 a 3 horas, dependendo da técnica e do volume. A manutenção costuma ser mais rápida.",
+          a: "Em média de 1h30 a 2 horas. A manutenção é mais rápida: de 1 hora a 1h30.",
         },
         {
-          // CONFIRMAR: intervalo de manutenção e Mega Volume sem manutenção
           q: "De quanto em quanto tempo faço a manutenção?",
-          a: "O ideal é a cada 20 dias, enquanto ainda resta boa parte dos fios. O Mega Volume não tem manutenção.",
+          a: "A cada 21 dias. O Mega Volume não tem manutenção, porque é aplicado na técnica capping.",
         },
         {
           q: "A extensão estraga os cílios naturais?",
-          a: "Não, quando a aplicação é bem feita: cada fio é colado a um único fio natural, sem pesar, e o adesivo não encosta na pele. O que mais protege seus cílios são os cuidados em casa e não puxar os fios.",
+          a: "Não. Com uma aplicação feita da forma correta e produtos de qualidade, os seus fios naturais continuam saudáveis.",
         },
         {
-          // CONFIRMAR: cuidados pós-aplicação (24 h sem molhar)
           q: "Quais cuidados devo ter depois da aplicação?",
-          a: "Não molhe os cílios nas primeiras 24 horas, evite demaquilante oleoso e rímel na região, não esfregue os olhos e penteie os fios todos os dias com a escovinha.",
+          a: "Lave os cílios todos os dias com sabão neutro e não esfregue com a toalha de banho. Pode molhar já no dia da aplicação.",
         },
         {
           q: "Como escolher entre as técnicas de cílios?",
@@ -350,19 +346,16 @@ export const faq = {
           a: "A Shadow usa micropixels para um efeito esfumado, como uma sobrancelha levemente maquiada. A Fios desenha traços finos que imitam pelos naturais. As duas custam a partir de R$ 400,00.",
         },
         {
-          // CONFIRMAR: anestésico, duração e retoque
-          q: "A micropigmentação dói? Quanto tempo dura?",
-          a: "É usado anestésico tópico, então o desconforto é pequeno. O resultado dura de 1 a 2 anos, conforme a pele e os cuidados, e o retoque é feito cerca de 30 dias depois.",
+          q: "A micropigmentação dói? Tem retoque?",
+          a: "O procedimento é feito com anestésico. O retoque pode ser feito 40 dias depois e já está incluso no valor.",
         },
         {
-          // CONFIRMAR: duração do Brow Lamination
           q: "Quanto tempo dura o Brow Lamination?",
-          a: "De 4 a 6 semanas, dependendo do crescimento dos fios e dos cuidados em casa.",
+          a: "Em média 30 dias. Depende do crescimento dos seus fios: se for acelerado, pode durar um pouco menos.",
         },
         {
-          // CONFIRMAR: contraindicações
           q: "Quem não pode fazer os procedimentos?",
-          a: "Gestantes, quem faz quimioterapia, tem alergia ao adesivo ou está com alguma inflamação nos olhos deve conversar antes. Na dúvida, chame no WhatsApp antes de agendar.",
+          a: "Extensão de cílios não é indicada para gestantes antes dos 3 meses. Micropigmentação não pode ser feita por gestantes nem por quem está amamentando. Na dúvida, chame no WhatsApp antes de agendar.",
         },
       ],
     },
@@ -375,22 +368,18 @@ export const faq = {
           a: "Pelo WhatsApp, em qualquer botão Agendar do site. O atendimento é somente com hora marcada.",
         },
         {
-          // CONFIRMAR: formas de pagamento
           q: "Quais são as formas de pagamento?",
           a: "Pix, dinheiro e cartão de débito ou crédito.",
         },
         {
-          // CONFIRMAR: existe sinal?
           q: "Preciso pagar sinal para reservar o horário?",
-          a: "Sim. Um sinal via Pix garante o seu horário e é descontado do valor do procedimento.",
+          a: "Sim. O sinal de agendamento é de R$ 40,00 e é abatido do valor no final do procedimento.",
         },
         {
-          // CONFIRMAR: tolerância de atraso
           q: "E se eu me atrasar?",
-          a: "A tolerância é de 15 minutos. Depois disso, pode ser preciso remarcar para não atrasar as próximas clientes.",
+          a: "A tolerância é de 10 minutos. Depois disso, pode ser preciso remarcar para não atrasar as próximas clientes.",
         },
         {
-          // CONFIRMAR: antecedência para cancelar ou remarcar
           q: "Posso cancelar ou remarcar?",
           a: "Pode, avisando pelo WhatsApp com pelo menos 24 horas de antecedência.",
         },
@@ -414,11 +403,15 @@ export const faq = {
         },
         {
           q: "O que está incluso no curso Iniciante?",
-          a: "Kit Iniciante com material novo, apostila e certificado, além de aulas de marketing para atrair clientes e de finanças, com precificação e MEI.",
+          a: "Kit Iniciante com material novo, apostila e certificado, além de aulas de marketing para atrair clientes e de finanças, com precificação e MEI. As modelos da prática são providenciadas pela Izabel.",
         },
         {
           q: "O que ganho depois da Especialização?",
-          a: "Uma hora de mentoria exclusiva 30 dias depois do curso, para tirar as dúvidas que surgirem nos seus atendimentos.",
+          a: "Certificado e uma hora de mentoria exclusiva 30 dias depois do curso, para tirar as dúvidas que surgirem nos seus atendimentos.",
+        },
+        {
+          q: "Como são as turmas?",
+          a: "No máximo 2 alunas por turma, para que cada uma tenha todo o suporte durante o curso. As aulas acontecem no Studio Lauro de Freitas e as modelos são providenciadas pela Izabel.",
         },
         {
           q: "Quanto custam os cursos?",
@@ -447,12 +440,10 @@ export const faq = {
           a: "Na hora de agendar pelo WhatsApp, é só dizer qual fica melhor para você.",
         },
         {
-          // CONFIRMAR: atende a domicílio?
           q: "Vocês atendem a domicílio?",
           a: "Não. O atendimento é feito só nos estúdios, onde estão os materiais e a iluminação certa para o procedimento.",
         },
         {
-          // CONFIRMAR: estacionamento nos dois locais
           q: "Tem estacionamento?",
           a: "Sim, os dois estúdios ficam em centros empresariais com estacionamento no local.",
         },
