@@ -194,6 +194,7 @@ export default function Gallery() {
                   decoding="async"
                   draggable={false}
                   className="absolute inset-0 h-full w-full object-cover grayscale"
+                  style={{ objectPosition: gallery.photoFocus[tile.src] }}
                 />
                 <img
                   src={fotoLeve(tile.src)}
@@ -204,6 +205,7 @@ export default function Gallery() {
                   draggable={false}
                   className="absolute inset-0 h-full w-full object-cover"
                   style={{
+                    objectPosition: gallery.photoFocus[tile.src],
                     clipPath: `circle(${colored ? 150 : 0}% at ${x}% ${y}%)`,
                     transition: colored
                       ? `clip-path 750ms cubic-bezier(0.22, 0.8, 0.2, 1) ${delay}ms`
@@ -211,7 +213,7 @@ export default function Gallery() {
                   }}
                 />
                 <span
-                  className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-cafe/85 via-cafe/40 to-transparent px-3 pb-3 pt-10 text-left transition-opacity duration-300 md:px-4"
+                  className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-cafe/90 via-cafe/80 via-60% to-transparent px-3 pb-3 pt-10 text-left transition-opacity duration-300 md:px-4"
                   style={{ opacity: colored ? 1 : 0 }}
                 >
                   <span className="font-display text-sm italic text-offwhite md:text-base">

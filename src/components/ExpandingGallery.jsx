@@ -23,8 +23,8 @@ export default function ExpandingGallery({ photos, alt, caption, onOpen, classNa
             onClick={() => (isActive ? onOpen?.(index) : setActive(index))}
             aria-label={
               isActive && onOpen
-                ? `Ampliar ${alt} — foto ${index + 1}`
-                : `Mostrar ${alt} — foto ${index + 1}`
+                ? `Ampliar ${alt}, foto ${index + 1}`
+                : `Mostrar ${alt}, foto ${index + 1}`
             }
             aria-pressed={onOpen ? undefined : isActive}
             className={`group relative min-w-0 basis-0 overflow-hidden rounded-2xl border border-greige/60 bg-cream transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -34,7 +34,7 @@ export default function ExpandingGallery({ photos, alt, caption, onOpen, classNa
             <img
               src={fotoLeve(photo)}
               onError={usarOriginalSeFalhar(photo)}
-              alt={`${alt} — foto ${index + 1}`}
+              alt={`${alt}, foto ${index + 1}`}
               loading="lazy"
               decoding="async"
               draggable={false}
@@ -50,7 +50,7 @@ export default function ExpandingGallery({ photos, alt, caption, onOpen, classNa
             {caption && (
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-cafe/85 via-cafe/40 to-transparent px-4 pb-3 pt-10 text-left transition-opacity duration-300 ${
+                className={`absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-cafe/90 via-cafe/80 via-60% to-transparent px-4 pb-3 pt-10 text-left transition-opacity duration-300 ${
                   isActive ? "opacity-100 delay-200" : "opacity-0"
                 }`}
               >

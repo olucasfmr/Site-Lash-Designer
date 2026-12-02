@@ -20,8 +20,60 @@ function Collapse({ open, id, className = "", children }) {
   );
 }
 
+// Foto que troca sozinha (sorteio a cada ~3 s) enquanto o painel está aberto.
+// A próxima é carregada antes da troca e entra em fade por cima da anterior.
+function RotatingPhoto({ slides, active, first }) {
+  const [current, setCurrent] = useState(first);
+  const [previous, setPrevious] = useState(null);
+  const currentRef = useRef(first);
+
+  useEffect(() => {
+    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    const timer = setInterval(() => {
+      const options = slides.filter((slide) => slide.src !== currentRef.current.src);
+      const next = options[Math.floor(Math.random() * options.length)];
+      const preload = new Image();
+      preload.onload = preload.onerror = () => {
+        if (cancelled) return;
+        setPrevious(currentRef.current);
+        currentRef.current = next;
+        setCurrent(next);
+      };
+      preload.src = fotoLeve(next.src);
+    }, 3000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [active, slides]);
+
+  return (
+    <>
+      {previous && (
+        <img
+          key={`anterior-${previous.src}`}
+          src={fotoLeve(previous.src)}
+          onError={usarOriginalSeFalhar(previous.src)}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+      <img
+        key={current.src}
+        src={fotoLeve(current.src)}
+        onError={usarOriginalSeFalhar(current.src)}
+        alt={current.alt}
+        decoding="async"
+        className={`absolute inset-0 h-full w-full object-cover ${previous ? "photo-fade" : ""}`}
+      />
+    </>
+  );
+}
+
 // Painel grande do desktop: colunas de links, links de rodapé e uma foto.
-function MegaPanel({ menu, onNavigate }) {
+function MegaPanel({ menu, active, onNavigate }) {
   const last = menu.columns.length - 1;
   return (
     <div
@@ -64,15 +116,19 @@ function MegaPanel({ menu, onNavigate }) {
       ))}
 
       <div className="relative flex h-64 w-72 flex-col justify-end overflow-hidden rounded-2xl">
-        <img
-          src={fotoLeve(menu.image.src)}
-          onError={usarOriginalSeFalhar(menu.image.src)}
-          alt={menu.image.alt}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <p className="relative bg-gradient-to-t from-cafe/85 to-transparent px-4 pb-4 pt-12 text-sm text-offwhite">
+        {menu.slides ? (
+          <RotatingPhoto slides={menu.slides} active={active} first={menu.image} />
+        ) : (
+          <img
+            src={fotoLeve(menu.image.src)}
+            onError={usarOriginalSeFalhar(menu.image.src)}
+            alt={menu.image.alt}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <p className="relative bg-gradient-to-t from-cafe/90 via-cafe/80 via-60% to-transparent px-4 pb-4 pt-12 text-sm text-offwhite">
           {menu.caption}
         </p>
       </div>
@@ -120,6 +176,17 @@ export default function Header() {
       document.removeEventListener("click", onDocClick);
     };
   }, [openMenu, mobileOpen]);
+
+  // Painel do desktop aberto e a página rola: fecha (40 px de folga para um toque leve na rodinha).
+  useEffect(() => {
+    if (!openMenu) return;
+    const start = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - start) > 40) setOpenMenu(null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [openMenu]);
 
   // Menu do celular aberto: trava a rolagem por trás (a Lenis para sozinha).
   useEffect(() => {
@@ -214,7 +281,13 @@ export default function Header() {
 
         {/* Painel do desktop, dentro do próprio cartão */}
         <Collapse open={openMenu !== null} id={panelId} className="hidden lg:grid">
-          {shownMenu && <MegaPanel menu={navMenus[shownMenu]} onNavigate={closeAll} />}
+          {shownMenu && (
+            <MegaPanel
+              menu={navMenus[shownMenu]}
+              active={openMenu === shownMenu}
+              onNavigate={closeAll}
+            />
+          )}
         </Collapse>
 
         {/* Menu do celular: o cartão cresce para baixo */}

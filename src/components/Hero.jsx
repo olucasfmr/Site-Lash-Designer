@@ -52,9 +52,14 @@ export default function Hero() {
       {/* Título e ação principal da primeira tela, logo acima da linha.
           No desktop a largura para antes da coluna da foto (9:16 da altura da tela). */}
       <div
-        className="hero-fade-up absolute bottom-[12rem] left-6 right-6 z-30 sm:bottom-[8.75rem] sm:left-10 sm:right-auto sm:max-w-md lg:max-w-[max(18rem,calc(50vw-28.125dvh-4rem))]"
+        className="hero-fade-up isolate absolute bottom-[12rem] left-6 right-6 z-30 sm:bottom-[8.75rem] sm:left-10 sm:right-auto sm:max-w-md lg:max-w-[max(18rem,calc(50vw-28.125dvh-4rem))]"
         style={{ "--d": "1250ms" }}
       >
+        {/* Abaixo de lg o título fica sobre a foto: véu café desfocado só atrás do texto */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-6 -top-12 bottom-12 -z-10 rounded-[50%] bg-cafe/75 blur-2xl lg:hidden"
+        />
         <h1 className="font-display text-[2rem] font-medium leading-[1.1] text-balance sm:text-4xl">
           {hero.title}
         </h1>

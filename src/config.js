@@ -10,7 +10,7 @@ export const site = {
 
 // Textos do link de compartilhamento (WhatsApp, Instagram)
 export const meta = {
-  title: "Izabel Karine · Lash Design — Cílios e Sobrancelhas",
+  title: "Izabel Karine · Lash Design | Cílios e Sobrancelhas",
   description:
     "Cílios e sobrancelhas com atendimento personalizado, preciso e acolhedor. Agende seu horário pelo WhatsApp.",
 };
@@ -45,7 +45,7 @@ export const nav = [
 export const hero = {
   title: "Cílios e sobrancelhas sob medida, em Salvador e Lauro de Freitas",
   pricesLink: { label: "Ver valores", href: "#pacotes" },
-  marquee: "Izabel Karine — Lash Design",
+  marquee: "Izabel Karine · Lash Design",
   photo: "/fotos/izabel/1.jpg",
   cutout: "/fotos/izabel/fundo-removido.png",
   left: ["Extensão de cílios", "Micropigmentação", "Brow Lamination"],
@@ -95,6 +95,11 @@ export const gallery = {
   overline: "Portfólio",
   title: "Galeria de trabalhos",
   perModel: 3,
+  // Ponto de corte de fotos específicas no quadro 4:5 (padrão: centro).
+  // O rosto da foto 1 de Volume Brasileiro Marrom está à direita; 68% o centraliza.
+  photoFocus: {
+    "/fotos/trabalhos/volume-brasileiro-marrom/1.jpeg": "68% 50%",
+  },
   filters: [
     { id: "todos", label: "Todos" },
     { id: "cilios", label: "Cílios" },
@@ -283,13 +288,13 @@ export const packages = {
 // Cursos & Mentoria — formação para lash designers
 export const courses = {
   overline: "Cursos & Mentoria",
-  title: "Eleve sua carreira",
-  subtitle: "Torne-se uma Lash Designer segura, valorizada e lucrativa.",
+  title: "Cursos para lash designers",
+  subtitle: "Para quem quer começar na extensão de cílios ou se especializar.",
   cards: [
     {
       tag: "Especialização",
       name: "I.K. Lash Power Especialização",
-      subtitle: "Para quem já atende e quer se destacar no mercado.",
+      subtitle: "Para quem já atende e quer aprofundar a técnica.",
       description:
         "Curso intensivo de 1 dia (08h às 18h) com teoria + prática para você atender com segurança e qualidade.",
       topics: [
@@ -308,7 +313,7 @@ export const courses = {
     {
       tag: "Iniciante",
       name: "I.K. Lash Power Iniciante",
-      subtitle: "Sua virada de chave na extensão de cílios.",
+      subtitle: "Para quem quer começar na extensão de cílios.",
       description:
         "2 dias de imersão presencial. Você aprende técnica, prática e mentalidade de empresária. Aqui você não aprende só a colocar cílios, aprende a viver de cílios.",
       topics: [
@@ -357,6 +362,10 @@ export const navMenus = {
       src: "/fotos/trabalhos/fox-eyes/1.jpeg",
       alt: "Fox Eyes feito pela Izabel Karine",
     },
+    // Com o painel aberto, a foto alterna entre todas as fotos da galeria
+    slides: gallery.models.flatMap((model) =>
+      model.photos.map((src) => ({ src, alt: `${model.name} feito pela Izabel Karine` }))
+    ),
     caption: "Sinal de R$ 40,00 para reservar, descontado no procedimento.",
   },
   cursos: {
@@ -553,7 +562,7 @@ export const locations = {
 // Faixa final de chamada para agendamento
 export const cta = {
   title: "Pronta para realçar seu olhar?",
-  text: "Escolha o seu momento de cuidado — estamos a apenas uma mensagem de distância.",
+  text: "Seu horário está a uma mensagem de distância.",
   button: "Agendar pelo WhatsApp",
 };
 

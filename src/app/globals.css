@@ -108,6 +108,11 @@ li {
   animation: fadeIn 0.25s ease-out both;
 }
 
+/* Foto nova do painel Serviços entrando por cima da anterior */
+.photo-fade {
+  animation: fadeIn 0.7s ease-out both;
+}
+
 .anim-zoom {
   animation: zoomIn 0.3s ease-out both;
 }

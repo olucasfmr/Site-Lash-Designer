@@ -93,7 +93,7 @@ export default function Lightbox({ photos, name, onClose, start = 0 }) {
           key={photos[index]}
           src={fotoLeve(photos[index])}
           onError={usarOriginalSeFalhar(photos[index])}
-          alt={`${name} — foto ${index + 1}`}
+          alt={`${name}, foto ${index + 1}`}
           className="max-h-[76vh] w-auto max-w-full rounded-xl border border-offwhite/20 object-contain shadow-2xl"
         />
         <figcaption className="mt-4 text-center">
