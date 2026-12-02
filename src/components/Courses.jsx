@@ -91,10 +91,6 @@ export default function Courses() {
       {/* No celular, mesmo formato do "Sobre mim" (4:5); do tablet em diante, faixa larga */}
       <Reveal>
         <div className="relative mx-auto mt-8 max-w-sm md:mt-6 md:max-w-5xl">
-          <div
-            className="absolute -inset-3 rounded-[2.5rem] border border-taupe md:hidden"
-            aria-hidden="true"
-          />
           <ExpandingGallery
             photos={students.photos}
             alt="Alunas em ação"
