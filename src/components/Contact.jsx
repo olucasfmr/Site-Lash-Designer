@@ -7,7 +7,6 @@ import { ClockIcon, InstagramIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import { useLocationsModal } from "./LocationsPopover";
 
 export default function Contact() {
-  // Modal de endereços reaproveitado do rodapé
   const { triggerRef, abrirModalEnderecos, modal } = useLocationsModal();
 
   // Teclado no card Endereço: Enter e Space abrem o modal
@@ -143,7 +142,6 @@ export default function Contact() {
         </div>
       </Reveal>
 
-      {/* Modal de endereços — o mesmo do rodapé */}
       {modal}
     </Section>
   );

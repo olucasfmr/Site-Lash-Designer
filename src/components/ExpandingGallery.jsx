@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { fotoLeve, usarOriginalSeFalhar } from "@/lib/foto";
 
-// Faixa de fotos em que a foto ativa se expande e as outras encolhem.
-// A primeira começa aberta. Mouse (ou foco do teclado) troca a ativa; no toque,
-// o primeiro toque expande. Com onOpen, clicar na foto já aberta chama onOpen(índice).
+// A foto ativa se expande (a primeira começa aberta); mouse, foco ou toque trocam a ativa.
+// Com onOpen, clicar na foto já aberta chama onOpen(índice).
 export default function ExpandingGallery({ photos, alt, caption, onOpen, className = "" }) {
   const [active, setActive] = useState(0);
 

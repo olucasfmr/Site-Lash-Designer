@@ -1,192 +1,306 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { nav, site, whatsappLink } from "@/config";
+import { useEffect, useId, useRef, useState } from "react";
+import { nav, navMenus, site, whatsappLink } from "@/config";
+import { fotoLeve, usarOriginalSeFalhar } from "@/lib/foto";
 import { ChevronDownIcon, CloseIcon, MenuIcon, WhatsAppIcon } from "./Icons";
 
+// Abre e fecha animando a altura com grid (0fr -> 1fr), como o acordeão do FAQ.
+function Collapse({ open, id, className = "", children }) {
+  return (
+    <div
+      className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+      } ${className}`}
+    >
+      <div id={id} className="overflow-hidden" inert={!open}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// Painel grande do desktop: colunas de links, links de rodapé e uma foto.
+function MegaPanel({ menu, onNavigate }) {
+  const last = menu.columns.length - 1;
+  return (
+    <div
+      className="grid gap-10 border-t border-greige/60 px-8 pb-8 pt-6"
+      style={{ gridTemplateColumns: `repeat(${menu.columns.length}, minmax(0, 1fr)) auto` }}
+    >
+      {menu.columns.map((column, index) => (
+        <div key={column.label} className="flex flex-col gap-5">
+          <span className="w-fit rounded-full border border-greige px-3.5 py-1 text-xs font-medium tracking-wide text-cafe/80">
+            {column.label}
+          </span>
+          <ul className="flex flex-col gap-2.5">
+            {column.links.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  onClick={onNavigate}
+                  className="font-display text-2xl font-medium text-cafe transition-colors hover:text-cafe/70"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {index === last && (
+            <div className="mt-auto flex flex-col gap-1.5 pt-6">
+              {menu.footerLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={onNavigate}
+                  className="w-fit text-sm text-cafe/80 underline decoration-taupe underline-offset-4 transition-colors hover:text-cafe"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+
+      <div className="relative flex h-64 w-72 flex-col justify-end overflow-hidden rounded-2xl">
+        <img
+          src={fotoLeve(menu.image.src)}
+          onError={usarOriginalSeFalhar(menu.image.src)}
+          alt={menu.image.alt}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <p className="relative bg-gradient-to-t from-cafe/85 to-transparent px-4 pb-4 pt-12 text-sm text-offwhite">
+          {menu.caption}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(null);
-  const menuRef = useRef(null);
+  const [openMenu, setOpenMenu] = useState(null); // painel aberto no desktop
+  const [shownMenu, setShownMenu] = useState(null); // continua visível enquanto fecha
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSub, setMobileSub] = useState(null); // acordeão aberto no celular
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
+  const triggerRefs = useRef({});
+  const baseId = useId();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const closeAll = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+    setMobileSub(null);
+  };
 
+  const togglePanel = (key) => {
+    setShownMenu(key);
+    setOpenMenu((current) => (current === key ? null : key));
+  };
+
+  // Esc fecha e devolve o foco a quem abriu; clique fora fecha.
   useEffect(() => {
-    if (menuOpen === null) return;
-    const onDocClick = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
-        setMenuOpen(null);
-      }
-    };
+    if (!openMenu && !mobileOpen) return;
     const onKey = (event) => {
-      if (event.key === "Escape") setMenuOpen(null);
+      if (event.key !== "Escape") return;
+      if (openMenu) triggerRefs.current[openMenu]?.focus();
+      else toggleRef.current?.focus();
+      closeAll();
     };
-    document.addEventListener("click", onDocClick);
+    const onDocClick = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) closeAll();
+    };
     document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onDocClick);
     return () => {
-      document.removeEventListener("click", onDocClick);
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onDocClick);
     };
-  }, [menuOpen]);
+  }, [openMenu, mobileOpen]);
 
-  // Menu do celular: fecha com Esc ou toque fora e trava a rolagem por trás.
+  // Menu do celular aberto: trava a rolagem por trás (a Lenis para sozinha).
   useEffect(() => {
-    if (!open) return;
-    const onKey = (event) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    const onDocClick = (event) => {
-      if (headerRef.current && !headerRef.current.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-    const previousOverflow = document.documentElement.style.overflow;
+    if (!mobileOpen) return;
+    const previous = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("click", onDocClick);
     return () => {
-      document.documentElement.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("click", onDocClick);
+      document.documentElement.style.overflow = previous;
     };
-  }, [open]);
+  }, [mobileOpen]);
 
-  const flatNav = nav.flatMap((item) => (item.children ? item.children : [item]));
-
-  // No topo o cabeçalho fica transparente sobre a foto café da Hero: logo e textos claros.
-  const onHero = !scrolled;
-  const linkColor = onHero
-    ? "text-offwhite/90 hover:text-offwhite"
-    : "text-cafe/75 hover:text-cafe";
+  const panelId = `${baseId}-painel`;
 
   return (
-    <header
-      ref={headerRef}
-      className={`header-in fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-greige/60 bg-offwhite/90 shadow-sm backdrop-blur"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:h-20 md:px-10">
-        <a href="#inicio" className="flex min-h-11 shrink-0 items-center" aria-label={site.name}>
-          <img
-            src={
-              onHero
-                ? "logos/logo-claro-variacao-recortado.png"
-                : "logos/logo-escuro-variacao-recortado.png"
-            }
-            alt={site.name}
-            className="h-10 w-52 object-contain md:h-12 md:w-60"
-          />
-        </a>
+    <header ref={headerRef} className="header-in fixed inset-x-3 top-3 z-50 md:inset-x-6 md:top-4">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-greige/70 bg-offwhite shadow-[0_1px_2px_rgba(71,52,44,0.05),0_14px_36px_-16px_rgba(71,52,44,0.3)]">
+        <div className="flex h-16 items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
+          <a
+            href="#inicio"
+            onClick={closeAll}
+            className="flex min-h-11 shrink-0 items-center"
+            aria-label={site.name}
+          >
+            <img
+              src="logos/logo-escuro-variacao-recortado.png"
+              alt={site.name}
+              className="h-10 w-52 object-contain md:h-12 md:w-60"
+            />
+          </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Menu principal">
-          {nav.map((item) =>
-            item.children ? (
-              <div key={item.label} ref={menuRef} className="relative">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Menu principal">
+            {nav.map((item) => {
+              if (!item.menu) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeAll}
+                    className="inline-flex min-h-11 items-center rounded-full px-2.5 text-sm tracking-wide text-cafe/80 transition-colors hover:bg-greige/40 hover:text-cafe xl:px-3.5"
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+              const isOpen = openMenu === item.menu;
+              return (
                 <button
+                  key={item.menu}
+                  ref={(el) => (triggerRefs.current[item.menu] = el)}
                   type="button"
-                  onClick={() =>
-                    setMenuOpen(menuOpen === item.label ? null : item.label)
-                  }
-                  className={`inline-flex items-center gap-1 text-sm tracking-wide transition-colors ${linkColor}`}
-                  aria-haspopup="true"
-                  aria-expanded={menuOpen === item.label}
+                  onClick={() => togglePanel(item.menu)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  className={`inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-sm tracking-wide transition-colors xl:px-3.5 ${
+                    isOpen ? "bg-greige/50 text-cafe" : "text-cafe/80 hover:bg-greige/40 hover:text-cafe"
+                  }`}
                 >
                   {item.label}
                   <ChevronDownIcon
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                      menuOpen === item.label ? "rotate-180" : ""
-                    }`}
+                    className={`h-3.5 w-3.5 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                   />
                 </button>
-                {menuOpen === item.label && (
-                  <div className="anim-pop absolute left-1/2 top-full z-10 mt-3 w-48 -translate-x-1/2 rounded-2xl border border-greige/60 bg-offwhite p-2 shadow-lg">
-                    {item.children.map((child) => (
-                      <a
-                        key={child.href}
-                        href={child.href}
-                        onClick={() => setMenuOpen(null)}
-                        className="block rounded-xl px-4 py-2.5 text-sm tracking-wide text-cafe/75 transition-colors hover:bg-greige/40 hover:text-cafe"
-                      >
-                        {child.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`text-sm tracking-wide transition-colors ${linkColor}`}
-              >
-                {item.label}
-              </a>
-            )
-          )}
+              );
+            })}
+          </nav>
+
           <a
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${onHero ? "btn-glass-light" : "btn-glass"} ml-2 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide`}
+            className="btn-glass hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide lg:inline-flex"
           >
             <WhatsAppIcon className="h-4 w-4" />
             Agendar
           </a>
-        </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          onClick={() => setOpen(!open)}
-          className={`-mr-2 flex h-11 w-11 items-center justify-center lg:hidden ${
-            onHero ? "text-offwhite" : "text-cafe"
-          }`}
-          aria-expanded={open}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-        >
-          {open ? <CloseIcon className="h-7 w-7" /> : <MenuIcon className="h-7 w-7" />}
-        </button>
-      </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => {
+              setMobileOpen(!mobileOpen);
+              setMobileSub(null);
+            }}
+            className="-mr-1 flex h-11 w-11 items-center justify-center rounded-full text-cafe transition-colors hover:bg-greige/40 lg:hidden"
+            aria-expanded={mobileOpen}
+            aria-controls={`${baseId}-celular`}
+            aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+          >
+            {mobileOpen ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
+          </button>
+        </div>
 
-      {open && (
-        <div className="anim-fade border-b border-greige/60 bg-offwhite px-5 pb-6 pt-2 lg:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Menu principal">
-            {flatNav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 font-display text-2xl text-cafe transition-colors hover:bg-greige/40"
-              >
-                {item.label}
-              </a>
-            ))}
+        {/* Painel do desktop, dentro do próprio cartão */}
+        <Collapse open={openMenu !== null} id={panelId} className="hidden lg:grid">
+          {shownMenu && <MegaPanel menu={navMenus[shownMenu]} onNavigate={closeAll} />}
+        </Collapse>
+
+        {/* Menu do celular: o cartão cresce para baixo */}
+        <Collapse open={mobileOpen} id={`${baseId}-celular`} className="lg:hidden">
+          <nav
+            aria-label="Menu principal"
+            data-lenis-prevent
+            className="flex max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto border-t border-greige/60 px-3 pb-5 pt-3"
+          >
+            {nav.map((item) => {
+              if (!item.menu) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeAll}
+                    className="flex min-h-12 items-center rounded-xl px-3 font-display text-2xl text-cafe transition-colors hover:bg-greige/40"
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+              const menu = navMenus[item.menu];
+              const subOpen = mobileSub === item.menu;
+              const subId = `${baseId}-sub-${item.menu}`;
+              return (
+                <div key={item.menu}>
+                  <button
+                    type="button"
+                    onClick={() => setMobileSub(subOpen ? null : item.menu)}
+                    aria-expanded={subOpen}
+                    aria-controls={subId}
+                    className="flex min-h-12 w-full items-center justify-between rounded-xl px-3 text-left font-display text-2xl text-cafe transition-colors hover:bg-greige/40"
+                  >
+                    {item.label}
+                    <ChevronDownIcon
+                      className={`h-5 w-5 transition-transform duration-300 ${subOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  <Collapse open={subOpen} id={subId}>
+                    <div className="mb-2 ml-4 flex flex-col border-l border-greige/80 pl-4">
+                      {menu.columns.map((column) => (
+                        <div key={column.label} className="pt-2">
+                          <p className="px-1 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-cafe/80">
+                            {column.label}
+                          </p>
+                          {column.links.map((link) => (
+                            <a
+                              key={link.label}
+                              href={link.href}
+                              onClick={closeAll}
+                              className="flex min-h-11 items-center px-1 text-base text-cafe"
+                            >
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      ))}
+                      {menu.footerLinks.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          onClick={closeAll}
+                          className="flex min-h-11 items-center px-1 text-sm text-cafe/80 underline decoration-taupe underline-offset-4"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </Collapse>
+                </div>
+              );
+            })}
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={closeAll}
               className="btn-glass mt-3 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-medium tracking-wide"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Agendar pelo WhatsApp
             </a>
           </nav>
-        </div>
-      )}
+        </Collapse>
+      </div>
     </header>
   );
 }

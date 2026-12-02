@@ -3,9 +3,8 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
-// Rolagem suave no estilo lenis.dev (padrão da Lenis). No toque do celular a
-// rolagem continua a nativa. Também cuida dos cliques em links "#secao" e
-// para sozinha quando um menu/modal trava o <html> com overflow hidden.
+// Rolagem suave da Lenis (o toque no celular continua nativo); cuida dos links "#secao"
+// e para sozinha quando um menu ou modal trava o <html> com overflow hidden.
 export default function SmoothScroll() {
   useEffect(() => {
     const lenis = new Lenis({ autoRaf: true, anchors: true, autoToggle: true });

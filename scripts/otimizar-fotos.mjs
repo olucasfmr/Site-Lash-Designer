@@ -1,7 +1,5 @@
-// Gera versões leves (WebP, até 800 px de largura) de todas as fotos de
-// public/fotos em public/fotos/_otimizadas, mantendo a mesma estrutura de pastas.
-// Roda sozinho antes de "npm run dev" e "npm run build" (predev / prebuild).
-// As fotos originais não são alteradas: o visualizador ampliado continua usando elas.
+// Gera WebP de até 800 px de cada foto de public/fotos em public/fotos/_otimizadas (roda no predev/prebuild).
+// As originais ficam intactas e servem de reserva quando a versão leve falta.
 import { readdir, stat, mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";

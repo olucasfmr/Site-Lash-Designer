@@ -2,9 +2,8 @@ import { hero, whatsappLink } from "@/config";
 import { fotoLeve } from "@/lib/foto";
 import { WhatsAppIcon } from "./Icons";
 
-// A foto fica numa coluna em pé (9:16) centralizada: no celular ocupa a tela,
-// no computador não estica a selfie e as laterais se fundem no café.
-// Ordem das camadas: foto com véu < nome rolando e linha < recorte < textos.
+// Foto numa coluna 9:16: ocupa a tela no celular e não estica a selfie no computador.
+// Camadas: foto com véu < letreiro e linha < recorte < textos.
 const coluna =
   "pointer-events-none absolute inset-y-0 left-1/2 w-full -translate-x-1/2 md:w-auto md:aspect-[9/16]";
 

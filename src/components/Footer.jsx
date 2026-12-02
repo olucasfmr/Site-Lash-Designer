@@ -2,7 +2,7 @@ import { contact, footer, locations, nav, site, whatsappLink } from "@/config";
 import { InstagramIcon, PinIcon, TikTokIcon, WhatsAppIcon } from "./Icons";
 
 const linkClass =
-  "inline-flex min-h-11 min-w-11 items-center gap-2 text-sm text-offwhite/80 transition-colors hover:text-offwhite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-offwhite/60 md:min-h-9";
+  "inline-flex min-h-11 min-w-11 items-center gap-2 text-sm text-offwhite/80 transition-colors hover:text-offwhite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-offwhite/60 lg:min-h-9";
 
 function Column({ title, children }) {
   return (
@@ -17,7 +17,7 @@ function Column({ title, children }) {
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const sections = nav.flatMap((item) => (item.children ? item.children : [item]));
+  const sections = nav;
   const social = [
     { label: "WhatsApp", href: whatsappLink(), Icon: WhatsAppIcon },
     { label: "Instagram", href: contact.instagramUrl, Icon: InstagramIcon },

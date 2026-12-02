@@ -1,0 +1,16 @@
+t_0_6.png
+t_2_2.png
+t_3_8.png
+t_4_25.png
+t_5.png
+t_7_5.png
+t_8_25.png
+t_9.png
+t_10_6.png
+t_12_4.png
+t_12_75.png
+t_14.png
+t_16.png
+t_16_75.png
+t_18.png
+t_19_6.png

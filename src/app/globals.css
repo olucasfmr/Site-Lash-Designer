@@ -117,11 +117,8 @@ li {
   animation: floatPulse 2.8s ease-out 1.5s 3 both;
 }
 
-/* Botões principais com borda de vidro, no mesmo espírito do painel do rodapé:
-   borda clara fina + brilho na parte de cima. Sobem 2 px no hover e afundam no clique.
-   .btn-glass       café sólido (ação principal sobre fundo claro)
-   .btn-glass-clear vidro transparente (ação secundária sobre fundo claro)
-   .btn-glass-light creme (ação principal sobre fundo café) */
+/* Botões de vidro: sobem 2 px no hover e afundam no clique. .btn-glass café e .btn-glass-clear
+   transparente vão sobre fundo claro; .btn-glass-light (creme) vai sobre fundo café. */
 .btn-glass,
 .btn-glass-clear,
 .btn-glass-light {

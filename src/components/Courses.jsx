@@ -79,7 +79,7 @@ export default function Courses() {
         subtitle={courses.subtitle}
       />
 
-      <div className="mx-auto grid w-full max-w-5xl gap-6 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-2xl gap-6 lg:max-w-5xl lg:grid-cols-2">
         {courses.cards.map((card, index) => (
           <CourseCard key={card.tag} card={card} delay={index * 120} />
         ))}
@@ -88,8 +88,7 @@ export default function Courses() {
       <p className="mt-14 text-center font-display text-xl italic text-cafe/80 md:text-2xl">
         {students.title}
       </p>
-      {/* No celular: mesmo formato do "Sobre mim" (4:5, moldura taupe);
-          do tablet em diante vira uma faixa larga */}
+      {/* No celular, mesmo formato do "Sobre mim" (4:5); do tablet em diante, faixa larga */}
       <Reveal>
         <div className="relative mx-auto mt-8 max-w-sm md:mt-6 md:max-w-5xl">
           <div

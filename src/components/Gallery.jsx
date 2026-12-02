@@ -7,11 +7,8 @@ import Section, { SectionHeading } from "./Section";
 import Lightbox from "./Lightbox";
 import { fotoLeve, usarOriginalSeFalhar } from "@/lib/foto";
 
-// Grade com as primeiras fotos de cada modelo, embaralhadas como cartas:
-// sobrancelhas espalhadas entre os cílios (sem formar faixas em 2, 3 ou 4
-// colunas) e nunca duas fotos do mesmo modelo lado a lado. A semente é fixa,
-// então a ordem é sempre a mesma: o HTML estático e o navegador concordam,
-// sem fotos pulando de lugar ao carregar.
+// Embaralha com semente fixa, para o HTML estático e o navegador terem a mesma ordem:
+// sobrancelhas espalhadas entre os cílios e nunca o mesmo modelo lado a lado.
 function sorteio(seed) {
   let s = seed;
   return () => {

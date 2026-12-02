@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Izabel Karine — brag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Urbanist:wght@300;400;500;600&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --cafe: #47342C;
+    --off: #F0E3D4;
+    --cream: #F9F3EA;
+    --greige: #D5C7BA;
+    --taupe: #CFB3A1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--cafe); }
+  body { font-family: "Urbanist", system-ui, sans-serif; color: var(--cafe); }
+  .display { font-family: "Cormorant Garamond", Georgia, serif; }
+  .scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .abs { position: absolute; }
+  img { display: block; }
+
+  /* Cena 1: Hero */
+  #s1 { background: var(--cafe); }
+  #s1 .bg { position: absolute; left: 50%; top: 0; height: 1080px; width: 608px; transform: translateX(-50%); }
+  #s1 .bg img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  #s1 .bg .veil { position: absolute; inset: 0; background: rgba(71, 52, 44, 0.7); }
+  #s1 .bg { -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent); }
+  #marquee { top: 150px; left: 0; white-space: nowrap; font-size: 280px; line-height: 1; color: var(--off); }
+  #cutout { left: 50%; top: 0; height: 1080px; width: 608px; margin-left: -304px; }
+  #cutout img { width: 100%; height: 100%; object-fit: cover; object-position: left top;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+    mask-image: linear-gradient(to bottom, #000 72%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+  #h1 { left: 110px; bottom: 210px; width: 500px; font-size: 68px; line-height: 1.05; color: var(--off); font-weight: 500; }
+  #h1 span { display: inline-block; }
+  #h1sub { left: 112px; bottom: 150px; font-size: 30px; letter-spacing: 0.04em; color: rgba(240, 227, 212, 0.9); }
+  #s1 .line { left: 110px; right: 110px; bottom: 112px; height: 1px; background: rgba(240, 227, 212, 0.7); transform-origin: left; }
+
+  /* Cena 2: quem é */
+  #s2 { background: var(--off); }
+  #logo2 { left: 50%; top: 330px; width: 780px; margin-left: -390px; }
+  #s2l1 { left: 0; right: 0; top: 580px; text-align: center; font-size: 76px; font-weight: 500; }
+  #s2l2 { left: 0; right: 0; top: 690px; text-align: center; font-size: 28px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(71, 52, 44, 0.8); }
+  #s2 .rule { left: 50%; top: 545px; width: 96px; height: 1px; margin-left: -48px; background: var(--taupe); }
+
+  /* Cena 3: galeria */
+  #s3 { background: var(--off); }
+  #chips { left: 0; right: 0; top: 96px; display: flex; justify-content: center; gap: 18px; }
+  .chip { font-size: 30px; font-weight: 500; letter-spacing: 0.02em; padding: 18px 40px; border-radius: 999px;
+    border: 1px solid rgba(71, 52, 44, 0.2); background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.15)); color: var(--cafe);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 6px 16px -10px rgba(71,52,44,0.4); }
+  .chip.on { background: linear-gradient(180deg, rgba(240,227,212,0.16), rgba(240,227,212,0) 55%), var(--cafe); color: var(--off); border-color: rgba(240,227,212,0.18); }
+  #status { left: 0; right: 0; top: 196px; text-align: center; font-size: 24px; letter-spacing: 0.06em; color: rgba(71, 52, 44, 0.8); }
+  .tile { position: absolute; width: 480px; height: 340px; border-radius: 28px; overflow: hidden; border: 1px solid rgba(213, 199, 186, 0.6); background: var(--cream); }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .tile .gray { filter: grayscale(1); }
+  .tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 22px 16px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 30px; color: var(--off);
+    background: linear-gradient(to top, rgba(71,52,44,0.85), rgba(71,52,44,0.4) 55%, transparent); }
+
+  /* Cena 4: valores */
+  #s4 { background: var(--cream); }
+  #s4t { left: 0; right: 0; top: 110px; text-align: center; font-size: 84px; font-weight: 500; }
+  .card { position: absolute; top: 300px; width: 500px; height: 520px; border-radius: 40px; padding: 8px; background: rgba(71,52,44,0.04); box-shadow: 0 0 0 1px rgba(71,52,44,0.1); }
+  .card .core { height: 100%; border-radius: 32px; border: 1px solid rgba(213,199,186,0.6); background: #FBF7F1; padding: 52px 48px; display: flex; flex-direction: column;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 18px 40px -24px rgba(71,52,44,0.35); }
+  .card.feat .core { border-color: var(--taupe); background: #EFE6DC; }
+  .card .name { font-family: "Cormorant Garamond", serif; font-size: 50px; font-weight: 500; }
+  .card .kind { margin-top: 10px; font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(71,52,44,0.8); }
+  .card .bottom { margin-top: auto; }
+  .card .pre { font-size: 24px; color: rgba(71,52,44,0.8); }
+  .card .price { font-family: "Cormorant Garamond", serif; font-size: 78px; font-weight: 500; line-height: 1.05; }
+  .card .maint { margin-top: 8px; font-size: 24px; color: rgba(71,52,44,0.8); }
+  #s4n { left: 0; right: 0; top: 890px; text-align: center; font-size: 30px; color: rgba(71,52,44,0.85); }
+
+  /* Cena 5: fecho */
+  #s5 { background: var(--cafe); }
+  #logo5 { left: 50%; top: 300px; width: 700px; margin-left: -350px; }
+  #cta { left: 50%; top: 560px; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; padding: 30px 58px; border-radius: 999px; font-size: 38px; font-weight: 500; letter-spacing: 0.02em; color: var(--cafe);
+    background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 60%), var(--off); border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 18px 40px -18px rgba(0,0,0,0.5); white-space: nowrap; }
+  #cta svg { width: 40px; height: 40px; }
+  #phone { left: 0; right: 0; top: 720px; text-align: center; font-size: 60px; color: var(--off); font-weight: 500; }
+  #cities { left: 0; right: 0; top: 820px; text-align: center; font-size: 26px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(240,227,212,0.8); }
+</style>
+</head>
+<body>
+  <!-- Cena 1 -->
+  <section class="scene" id="s1">
+    <div class="bg"><img src="assets/1.jpg" alt="" /><div class="veil"></div></div>
+    <div class="abs display" id="marquee">Izabel Karine — Lash Design&nbsp;&nbsp;Izabel Karine — Lash Design</div>
+    <div class="abs" id="cutout"><img src="assets/fundo-removido.png" alt="" /></div>
+    <div class="abs line" id="line1"></div>
+    <h1 class="abs display" id="h1"><span>Cílios</span> <span>e</span> <span>sobrancelhas</span> <span>sob</span> <span>medida</span></h1>
+    <p class="abs" id="h1sub">em Salvador e Lauro de Freitas</p>
+  </section>
+
+  <!-- Cena 2 -->
+  <section class="scene" id="s2">
+    <img class="abs" id="logo2" src="assets/logo-escuro-variacao-recortado.png" alt="" />
+    <div class="abs rule" id="rule2"></div>
+    <p class="abs display" id="s2l1">Salvador e Lauro de Freitas</p>
+    <p class="abs" id="s2l2">Atendimento com hora marcada</p>
+  </section>
+
+  <!-- Cena 3 -->
+  <section class="scene" id="s3">
+    <div class="abs" id="chips">
+      <span class="chip" data-mode="todos">Todos</span>
+      <span class="chip" data-mode="cilios">Cílios</span>
+      <span class="chip" data-mode="sobrancelhas">Sobrancelhas</span>
+    </div>
+    <p class="abs" id="status">Galeria de trabalhos</p>
+    <div id="tiles"></div>
+  </section>
+
+  <!-- Cena 4 -->
+  <section class="scene" id="s4">
+    <h2 class="abs display" id="s4t">Escolha o seu momento de cuidado</h2>
+    <div class="card" id="c0" style="left:180px"><div class="core">
+      <p class="name">Fox Eyes</p><p class="kind">Cílios</p>
+      <div class="bottom"><p class="price">R$ 175,00</p><p class="maint">Manutenção: R$ 130,00</p></div>
+    </div></div>
+    <div class="card feat" id="c1" style="left:710px"><div class="core">
+      <p class="name">Mega Volume</p><p class="kind">Cílios</p>
+      <div class="bottom"><p class="price">R$ 200,00</p><p class="maint">Sem manutenção</p></div>
+    </div></div>
+    <div class="card" id="c2" style="left:1240px"><div class="core">
+      <p class="name">Micropigmentação Fios</p><p class="kind">Sobrancelhas</p>
+      <div class="bottom"><p class="pre">A partir de</p><p class="price">R$ 400,00</p></div>
+    </div></div>
+    <p class="abs" id="s4n">Sinal de R$ 40,00 para reservar, descontado no procedimento.</p>
+  </section>
+
+  <!-- Cena 5 -->
+  <section class="scene" id="s5">
+    <img class="abs" id="logo5" src="assets/logo-claro-variacao-recortado.png" alt="" />
+    <div class="abs" id="cta">
+      <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+      Agendar pelo WhatsApp
+    </div>
+    <p class="abs display" id="phone">(71) 8840-3481</p>
+    <p class="abs" id="cities">Salvador · Lauro de Freitas</p>
+  </section>
+
+<script>
+  // ---------- tempo ----------
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const p = (t, a, b) => clamp((t - a) / (b - a));
+  const out = (x) => 1 - Math.pow(1 - x, 3);            // ease-out cúbico
+  const inout = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const $ = (id) => document.getElementById(id);
+
+  // Janela de cada cena; as vizinhas se sobrepõem 0,5 s (entra uma, sai a outra)
+  const scenes = [
+    ["s1", 0, 4.5], ["s2", 4.0, 8.5], ["s3", 8.0, 13.0], ["s4", 12.5, 17.0], ["s5", 16.5, 20.01],
+  ];
+  function sceneOpacity(t, a, b) {
+    const fin = a <= 0 ? 1 : p(t, a, a + 0.5);
+    const fout = b >= 20 ? 1 : 1 - p(t, b - 0.5, b);
+    return Math.min(fin, fout);
+  }
+
+  // Fotos da galeria: 3 de cílios, 3 de sobrancelhas, embaralhadas como no site
+  const tiles = [
+    { src: "assets/vb1.jpeg", name: "Volume Brasileiro", cat: "cilios" },
+    { src: "assets/micro1.jpeg", name: "Micropigmentação", cat: "sobrancelhas" },
+    { src: "assets/fox1.jpeg", name: "Fox Eyes", cat: "cilios" },
+    { src: "assets/fios1.jpeg", name: "Micropigmentação Fios", cat: "sobrancelhas" },
+    { src: "assets/mega1.jpeg", name: "Mega Volume", cat: "cilios" },
+    { src: "assets/micro2.jpeg", name: "Micropigmentação", cat: "sobrancelhas" },
+  ];
+  const tileEls = tiles.map((tile, i) => {
+    const el = document.createElement("div");
+    el.className = "tile";
+    el.style.left = (200 + (i % 3) * 520) + "px";
+    el.style.top = (270 + Math.floor(i / 3) * 380) + "px";
+    el.innerHTML = `<img class="gray" src="${tile.src}" alt=""><img class="color" src="${tile.src}" alt=""><div class="cap">${tile.name}</div>`;
+    $("tiles").appendChild(el);
+    return el;
+  });
+  const modes = [
+    { from: 0, mode: "todos", label: "Galeria de trabalhos" },
+    { from: 9.7, mode: "cilios", label: "Fotos de cílios" },
+    { from: 11.4, mode: "sobrancelhas", label: "Fotos de sobrancelhas" },
+  ];
+  const matches = (mode, tile) => mode === "todos" || tile.cat === mode;
+  function colorAt(t, tile, i) {
+    let value = 1;
+    for (const seg of modes) {
+      if (t < seg.from) break;
+      const target = matches(seg.mode, tile) ? 1 : 0;
+      const start = seg.from + (seg.from === 0 ? 0 : i * 0.07);
+      value = value + (target - value) * out(p(t, start, start + 0.75));
+      if (t >= start + 0.75) value = target;
+    }
+    return value;
+  }
+
+  function setT(t) {
+    for (const [id, a, b] of scenes) $(id).style.opacity = sceneOpacity(t, a, b);
+
+    // --- Cena 1: letreiro passa atrás do recorte; título entra palavra a palavra
+    $("marquee").style.transform = `translateX(${-60 - t * 190}px)`;
+    const rise = out(p(t, 0.1, 1.3));
+    $("cutout").style.opacity = rise;
+    $("cutout").style.transform = `translateY(${(1 - rise) * 50}px) scale(${1.03 - 0.03 * rise})`;
+    $("marquee").style.opacity = out(p(t, 0.3, 1.1));
+    [...$("h1").children].forEach((w, i) => {
+      const k = out(p(t, 1.0 + i * 0.16, 1.6 + i * 0.16));
+      w.style.opacity = k;
+      w.style.transform = `translateY(${(1 - k) * 26}px)`;
+      w.style.filter = `blur(${(1 - k) * 6}px)`;
+    });
+    const sub = out(p(t, 2.0, 2.5));
+    $("h1sub").style.opacity = sub;
+    $("h1sub").style.transform = `translateY(${(1 - sub) * 16}px)`;
+    $("line1").style.transform = `scaleX(${inout(p(t, 0.8, 2.0))})`;
+
+    // --- Cena 2: logo, filete e as duas linhas
+    const l2 = out(p(t, 4.55, 5.25));
+    $("logo2").style.opacity = l2;
+    $("logo2").style.transform = `translateY(${(1 - l2) * 24}px)`;
+    $("rule2").style.transform = `scaleX(${inout(p(t, 5.1, 5.7))})`;
+    const a2 = out(p(t, 5.5, 6.0));
+    $("s2l1").style.opacity = a2;
+    $("s2l1").style.transform = `translateY(${(1 - a2) * 20}px)`;
+    const b2 = out(p(t, 6.1, 6.6));
+    $("s2l2").style.opacity = b2;
+    $("s2l2").style.transform = `translateY(${(1 - b2) * 14}px)`;
+
+    // --- Cena 3: galeria com filtro e "florescer" do preto e branco para a cor
+    let current = modes[0];
+    for (const seg of modes) if (t >= seg.from) current = seg;
+    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c.dataset.mode === current.mode));
+    $("status").textContent = current.label;
+    const ch = out(p(t, 8.5, 9.0));
+    $("chips").style.opacity = ch;
+    $("chips").style.transform = `translateY(${(1 - ch) * 16}px)`;
+    $("status").style.opacity = ch;
+    tileEls.forEach((el, i) => {
+      const enter = out(p(t, 8.6 + i * 0.08, 9.3 + i * 0.08));
+      const c = colorAt(t, tiles[i], i);
+      el.style.opacity = enter * (0.42 + 0.58 * c);
+      el.style.transform = `translateY(${(1 - enter) * 40}px) scale(${0.97 + 0.03 * c})`;
+      el.querySelector(".color").style.clipPath = `circle(${c * 75}% at 50% 50%)`;
+      el.querySelector(".cap").style.opacity = clamp((c - 0.5) * 2);
+    });
+
+    // --- Cena 4: título e três cards
+    const t4 = out(p(t, 13.0, 13.6));
+    $("s4t").style.opacity = t4;
+    $("s4t").style.transform = `translateY(${(1 - t4) * 22}px)`;
+    ["c0", "c1", "c2"].forEach((id, i) => {
+      const k = out(p(t, 13.4 + i * 0.22, 14.1 + i * 0.22));
+      $(id).style.opacity = k;
+      $(id).style.transform = `translateY(${(1 - k) * 70}px)`;
+    });
+    const n4 = out(p(t, 14.5, 15.0));
+    $("s4n").style.opacity = n4;
+
+    // --- Cena 5: logo, botão e telefone
+    const l5 = out(p(t, 17.0, 17.7));
+    $("logo5").style.opacity = l5;
+    $("logo5").style.transform = `translateY(${(1 - l5) * 22}px)`;
+    const c5 = out(p(t, 17.7, 18.3));
+    $("cta").style.opacity = c5;
+    $("cta").style.transform = `translateX(-50%) translateY(${(1 - c5) * 24}px) scale(${0.96 + 0.04 * c5})`;
+    const ph = out(p(t, 18.3, 18.8));
+    $("phone").style.opacity = ph;
+    $("phone").style.transform = `translateY(${(1 - ph) * 16}px)`;
+    $("cities").style.opacity = out(p(t, 18.6, 19.1));
+  }
+
+  window.setT = setT;
+  window.ready = Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map((img) => img.decode().catch(() => {})),
+  ]);
+  setT(0);
+</script>
+</body>
+</html>

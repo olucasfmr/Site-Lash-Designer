@@ -1,8 +1,5 @@
-// =====================================================================
-// IZABEL KARINE · LASH DESIGN — Configuração do site
-// Edite aqui textos, preços, fotos, dúvidas frequentes e contatos.
-// Não é preciso mexer em nenhum outro arquivo do site.
-// =====================================================================
+// Textos, preços, fotos, dúvidas e contatos do site ficam aqui;
+// não é preciso mexer em nenhum outro arquivo.
 
 // Dados gerais da marca
 export const site = {
@@ -34,9 +31,11 @@ export const nav = [
   { label: "Início", href: "#inicio" },
   { label: "Sobre", href: "#sobre" },
   { label: "Galeria", href: "#galeria" },
-  { label: "Valores", href: "#pacotes" },
+  // "menu" abre um painel no cabeçalho (navMenus, mais abaixo); "href" é o
+  // destino de reserva, usado pelo rodapé
+  { label: "Serviços", href: "#pacotes", menu: "servicos" },
   { label: "Dúvidas", href: "#duvidas" },
-  { label: "Cursos", href: "#cursos" },
+  { label: "Cursos", href: "#cursos", menu: "cursos" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -337,6 +336,45 @@ export const courses = {
   },
 };
 
+// Painéis do menu (Serviços e Cursos). Os links saem dos pacotes e dos cursos
+// acima, então um pacote novo aparece no menu sozinho.
+const packageLinks = (category) =>
+  packages.items
+    .filter((item) => item.category === category)
+    .map((item) => ({ label: item.name, href: `#pacotes-${category}` }));
+
+export const navMenus = {
+  servicos: {
+    columns: [
+      { label: "Cílios", links: packageLinks("cilios") },
+      { label: "Sobrancelhas", links: packageLinks("sobrancelhas") },
+    ],
+    footerLinks: [
+      { label: "Ver todos os valores", href: "#pacotes" },
+      { label: "Galeria de trabalhos", href: "#galeria" },
+    ],
+    image: {
+      src: "/fotos/trabalhos/fox-eyes/1.jpeg",
+      alt: "Fox Eyes feito pela Izabel Karine",
+    },
+    caption: "Sinal de R$ 40,00 para reservar, descontado no procedimento.",
+  },
+  cursos: {
+    columns: [
+      {
+        label: "Cursos",
+        links: courses.cards.map((card) => ({ label: card.name, href: "#cursos" })),
+      },
+    ],
+    footerLinks: [{ label: "Dúvidas sobre os cursos", href: "#duvidas" }],
+    image: {
+      src: "/fotos/mentorias/1.jpeg",
+      alt: "Alunas da Izabel Karine com o certificado do curso",
+    },
+    caption: "Alunas em ação",
+  },
+};
+
 // Dúvidas frequentes — cada categoria vira uma aba.
 export const faq = {
   overline: "Dúvidas",
@@ -495,7 +533,7 @@ export const contact = {
   ],
 };
 
-// Onde atendo — locais exibidos no popover do rodapé
+// Onde atendo: endereços do rodapé e do card Endereço do contato
 export const locations = {
   title: "Onde atendo",
   places: [

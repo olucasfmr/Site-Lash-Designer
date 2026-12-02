@@ -4,7 +4,7 @@ export default function Section({ id, className = "", children }) {
   return (
     <section
       id={id}
-      className={`scroll-mt-20 px-5 py-20 md:scroll-mt-24 md:px-10 md:py-28 ${className}`}
+      className={`scroll-mt-24 px-5 py-20 md:scroll-mt-28 md:px-10 md:py-28 ${className}`}
     >
       <div className="mx-auto w-full max-w-6xl">{children}</div>
     </section>
