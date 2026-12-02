@@ -5,3 +5,6 @@ public/fotos/_otimizadas
 npm-debug.log*
 .DS_Store
 .claude/
+
+# Vídeo de lançamento (gerado pelo /brag-slim)
+brag-output/
