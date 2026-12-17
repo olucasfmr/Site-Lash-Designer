@@ -22,7 +22,7 @@ export const metadata = {
   metadataBase: new URL(site.url),
   title: meta.title,
   description: meta.description,
-  icons: { icon: "logos/simbolo-k.svg" },
+  icons: { icon: "logos/favicon-k.png" },
   openGraph: {
     type: "website",
     url: site.url,
